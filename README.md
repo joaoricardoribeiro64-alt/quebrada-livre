@@ -22,3 +22,5 @@ No celular, use os botões na tela para acelerar, frear, virar e dar grau. No te
 - Minimapa/GPS, celular do personagem e câmera livre
 
 Projeto original em desenvolvimento.
+
+<!-- republicar -->
