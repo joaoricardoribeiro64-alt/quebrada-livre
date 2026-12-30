@@ -36,7 +36,7 @@
   #wantedLabel{font-size:11px;font-weight:900;letter-spacing:.08em;color:#ffd23f;text-shadow:0 1px 4px #000;min-height:14px}
   #escapeWrap{width:132px;height:7px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;opacity:0;transition:opacity .3s}
   #escapeBar{height:100%;width:0;background:#b9f26d}
-  #speedo{position:absolute;right:12px;bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:right;padding:6px 12px}
+  #speedo{position:absolute;right:12px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:right;padding:6px 12px}
   #speed{font-size:38px;font-weight:900;line-height:.95;font-variant-numeric:tabular-nums}
   #speed small{font-size:12px;font-weight:800;color:#ffd23f;letter-spacing:.1em}
   #gear{font-size:11px;font-weight:800;color:#cfd6cf;letter-spacing:.14em}
@@ -53,30 +53,30 @@
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
   #toast{position:absolute;left:50%;top:calc(128px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:9px 18px;font-weight:800;font-size:15px;opacity:0;transition:opacity .25s;max-width:88vw;text-align:center}
   #toast.show{opacity:1}
-  #interact{position:absolute;left:50%;bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);pointer-events:auto;background:#ffd23f;color:#191204;border:0;border-radius:99px;padding:13px 24px;font-size:16px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.45);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
-  #getUp{position:absolute;left:50%;bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);pointer-events:auto;background:#ff5142;color:#fff;border:3px solid #fff;border-radius:99px;padding:15px 26px;font-size:17px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.55);white-space:nowrap}
+  #interact{position:absolute;left:50%;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);pointer-events:auto;background:#ffd23f;color:#191204;border:0;border-radius:99px;padding:13px 24px;font-size:16px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.45);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  #getUp{position:absolute;left:50%;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);pointer-events:auto;background:#ff5142;color:#fff;border:3px solid #fff;border-radius:99px;padding:15px 26px;font-size:17px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.55);white-space:nowrap}
   #getUp:active{transform:translateX(-50%) scale(.96)}
   #crashFlash{position:fixed;inset:0;pointer-events:none;z-index:6;background:radial-gradient(ellipse at center,transparent 52%,rgba(190,30,20,.55) 100%);opacity:0}
   /* top buttons: sistema agrupado no canto superior direito */
   #topBtns{display:flex;flex-direction:row;gap:8px;pointer-events:auto}
-  .iconBtn{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,13,16,.72);color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+  .iconBtn{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,13,16,.72);color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
   .iconBtn:active{background:#ffd23f;color:#191204}
   #btnPhone{font-size:23px;border-color:rgba(255,210,63,.55)}
   /* touch controls: mini, só símbolos (sem escrita), multitouch */
   #touch{position:fixed;inset:auto 0 0 0;z-index:12;display:flex;justify-content:space-between;align-items:flex-end;padding:0 10px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:none;touch-action:none}
-  .cluster{display:flex;gap:12px;pointer-events:auto;touch-action:none;align-items:flex-end}
-  .cluster.right{display:grid;grid-template-columns:54px 54px 66px;grid-template-rows:56px 68px;gap:9px;align-items:center;justify-items:center}
+  .cluster{display:flex;gap:10px;pointer-events:auto;touch-action:none;align-items:flex-end}
+  .cluster.right{display:grid;grid-template-columns:46px 46px 56px;grid-template-rows:48px 58px;gap:7px;align-items:center;justify-items:center}
   .cluster.right .grau{grid-area:1/1}.cluster.right .stoppie{grid-area:1/2}
   .cluster.right .push{grid-area:1/3}.cluster.right .brake{grid-area:2/2}
   .cluster.right .gas{grid-area:2/3}
-  .tbtn{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(12,15,18,.52);color:#fff;touch-action:none;backdrop-filter:blur(4px);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 12px rgba(0,0,0,.4);padding:0;display:flex;align-items:center;justify-content:center}
-  .tbtn.big{width:66px;height:66px}
+  .tbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(12,15,18,.42);color:#fff;touch-action:none;backdrop-filter:blur(4px);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 12px rgba(0,0,0,.4);padding:0;display:flex;align-items:center;justify-content:center}
+  .tbtn.big{width:56px;height:56px}
   .tbtn.push{border-color:rgba(56,189,248,.85);color:#bae6fd}
   .tbtn.push.active{background:#38bdf8;color:#082f49}
-  .tbtn.steer{width:70px;height:70px}
-  .tbtn svg{width:36px;height:36px;pointer-events:none;flex:none}
-  .tbtn.big svg{width:42px;height:42px}
-  .tbtn.steer svg{width:38px;height:38px}
+  .tbtn.steer{width:58px;height:58px}
+  .tbtn svg{width:30px;height:30px;pointer-events:none;flex:none}
+  .tbtn.big svg{width:36px;height:36px}
+  .tbtn.steer svg{width:32px;height:32px}
   .tbtn.active{background:#ffd23f;color:#191204;border-color:#fff;transform:scale(.93);box-shadow:0 0 0 4px rgba(255,210,63,.45),0 4px 14px rgba(0,0,0,.5)}
   .tbtn.grau{border-color:rgba(255,210,63,.75);color:#ffd23f}
   .tbtn.stoppie{border-color:rgba(255,164,92,.75);color:#ffb27a}
@@ -87,10 +87,10 @@
   @media (pointer:coarse),(max-width:700px){
     /* respiro acima da barra inferior do app/Android, sem empurrar os botões pra meio da tela */
     #touch{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #speedo{bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    /* botão de contexto acima do velocímetro, sem cobrir o KM/H */
-    #interact{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:15px;padding:12px 20px}
-    #getUp{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #speedo{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    /* botão de contexto acima dos botões mini, sem cobrir o KM/H */
+    #interact{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14px;padding:10px 16px;max-width:56vw}
+    #getUp{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
   /* overlays */
   .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(180deg,rgba(5,8,10,.12),rgba(5,8,10,.55))}
@@ -260,16 +260,16 @@
     #objective{top:calc(112px + env(safe-area-inset-top,0px));left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none;max-width:57vw;padding:7px 12px}
     #fuelLabel{font-size:9px;letter-spacing:.05em}
     #objText{font-size:12.5px}
-    #minimap{width:96px;height:76px}
-    #escapeWrap{width:96px}
-    #stats{width:96px;padding:6px 8px}
+    #minimap{width:118px;height:93px}
+    #escapeWrap{width:118px}
+    #stats{width:118px;padding:6px 8px}
     #respect{font-size:10.5px}
     #money{font-size:18px;padding:8px 11px}
     #topBtns{gap:6px}
-    .iconBtn{width:42px;height:42px;font-size:18px;border-radius:11px}
+    .iconBtn{width:38px;height:38px;font-size:17px;border-radius:11px}
     #btnPhone{font-size:20px}
     #toast{top:calc(196px + env(safe-area-inset-top,0px))}
-    #speedo{bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:4px 9px}
+    #speedo{bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:4px 9px}
     #speed{font-size:28px}
     .controls{grid-template-columns:1fr}
     #balance{height:180px;right:10px}
@@ -1377,15 +1377,32 @@ function nearWorkshopPlot(x,z,pad){
   return WORKSHOPS.some(function(w){return Math.abs(x-w.x)<17+(pad||0)&&Math.abs(z-w.z)<17+(pad||0);});
 }
 var BOUNDS={x:214,z:128};
-/* relevo sólido e escalável: morro suave (centro -158,-112) que sobe de
-   qualquer lado até o mirante no topo; longe das ruas (z=-68 fica plana).
-   Jogador, moto e câmera usam esta altura: ninguém atravessa a montanha. */
+/* relevos sólidos e escaláveis, organizados nos cantos do mapa e longe
+   das ruas: Morro da Quebrada (noroeste, mirante no topo) e Morro da Roça
+   (área rural, nordeste). As ruas em volta (x=-132, z=-68, x=136,
+   rodovia x=192) ficam planas. Jogador, moto, polícia e câmera usam
+   esta altura: ninguém atravessa a montanha, sobe nela. */
+var HILLS=[
+  {x:-166,z:-100,rx:32,rz:27,h:13,name:'MORRO · MIRANTE'},
+  {x:168,z:-106,rx:20,rz:17,h:6.5,name:'MORRO DA ROÇA'}
+];
 function groundHeightAt(x,z){
-  var dx=(x+158)/38,dz=(z+112)/31;
-  var d=Math.sqrt(dx*dx+dz*dz);
-  if(d>=1)return 0;
-  var h=13.5*Math.pow(Math.cos(d*Math.PI)*0.5+0.5,1.15);
-  return 11*Math.tanh(h/11); /* topo achatado = mirante */
+  var best=0;
+  for(var i=0;i<HILLS.length;i++){
+    var H=HILLS[i],dx=(x-H.x)/H.rx,dz=(z-H.z)/H.rz;
+    var d=Math.sqrt(dx*dx+dz*dz);
+    if(d>=1)continue;
+    var h=H.h*Math.pow(Math.cos(d*Math.PI)*0.5+0.5,1.15);
+    var y=(H.h*0.82)*Math.tanh(h/(H.h*0.82)); /* topo achatado = mirante */
+    if(y>best)best=y;
+  }
+  return best;
+}
+function inHillZone(x,z,pad){
+  return HILLS.some(function(H){
+    var dx=(x-H.x)/(H.rx+(pad||0)),dz=(z-H.z)/(H.rz+(pad||0));
+    return dx*dx+dz*dz<1;
+  });
 }
 // ground: terra e grama rala com textura de verdade
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(620,460),
@@ -1720,6 +1737,7 @@ for(var bx=-168;bx<-28;bx+=12){
     if(Math.abs(bz-68)<11||Math.abs(bz+68)<11)continue;
     if([-132,-96,-60].some(function(sx){return Math.abs(bx-sx)<10;}))continue;
     if(nearWorkshopPlot(bx,bz,2))continue; // terreno da oficina da quebrada
+    if(inHillZone(bx,bz,7))continue; // encosta livre: casa nenhuma dentro do morro
     if(rand()<0.16)continue; // viela / terreno
     favelaHouse(bx+(rand()-0.5)*2,bz+(rand()-0.5)*2,7.5+rand()*2.5,7.5+rand()*2.5,1+Math.floor(rand()*2.6));
   }
@@ -1728,7 +1746,7 @@ for(var bx=-168;bx<-28;bx+=12){
 for(var hx=-180;hx<-15;hx+=12){
   for(var hz=0;hz<3;hz++){
     if(rand()<0.25)continue;
-    favelaHouse(hx+(rand()-0.5)*3,-98-hz*12,7+rand()*2,7,1+Math.floor(rand()*2.5),2.5+hz*3.1);
+    if(hx>-128)favelaHouse(hx+(rand()-0.5)*3,-98-hz*12,7+rand()*2,7,1+Math.floor(rand()*2.5),2.5+hz*3.1); /* norte: só fora do Morro da Quebrada */
     if(rand()<0.3)continue;
     favelaHouse(hx+(rand()-0.5)*3,98+hz*12,7+rand()*2,7,1+Math.floor(rand()*2.5),2.5+hz*3.1);
   }
@@ -1740,6 +1758,7 @@ for(var tx=8;tx<172;tx+=17){
     if(Math.abs(tz-68)<14||Math.abs(tz+68)<14)continue;
     if([36,86,136].some(function(sx){return Math.abs(tx-sx)<14;}))continue;
     if(nearWorkshopPlot(tx,tz,3))continue; // terreno da oficina do centro
+    if(tx>128&&Math.abs(tz)>74)continue; // rural (norte) e industrial (sul) sem prédio no meio
     if(rand()<0.14){ // praça com árvores
       for(var tr=0;tr<5;tr++)tree(tx+(rand()-0.5)*10,tz+(rand()-0.5)*10);
       continue;
@@ -2115,62 +2134,99 @@ HIDES.forEach(function(h){
     }
     addCollider(x,z,0.7,0.7,'palmeira');
   }
-  /* --- morro da favela: terreno escalável, trilha, casas e mirante --- */
-  (function(){
-    var seg=56,size=96;
+  /* --- relevos: terreno escalável, ladeira, casas na encosta e mirante --- */
+  function hillMesh(H,color){
+    var seg=52,size=Math.max(H.rx,H.rz)*2+14;
     var geo=new THREE.PlaneGeometry(size,size,seg,seg);
     var posA=geo.attributes.position;
     for(var vi=0;vi<posA.count;vi++){
-      var wx=-158+posA.getX(vi),wz=-112-posA.getY(vi);
+      var wx=H.x+posA.getX(vi),wz=H.z-posA.getY(vi);
       posA.setZ(vi,groundHeightAt(wx,wz));
     }
     geo.computeVertexNormals();
-    var hillMesh=new THREE.Mesh(geo,pbrMat({map:cloneTex(groundTex,30,30),color:0xbfae8e,roughness:1},
-      cloneTex(concreteMaps.normal,30,30),cloneTex(concreteMaps.rough,30,30),0.55,0.2));
-    hillMesh.rotation.x=-Math.PI/2;hillMesh.position.set(-158,0.02,-112);
-    hillMesh.receiveShadow=true;scene.add(hillMesh);
-    /* trilha de terra subindo a encosta sul até o mirante */
-    for(var ti2=0;ti2<=14;ti2++){
-      var tz=-80-ti2*2.3,tx=-155+Math.sin(ti2*0.55)*3.2;
-      var disc=new THREE.Mesh(new THREE.CircleGeometry(2.6,14),
-        new THREE.MeshStandardMaterial({color:0x8a6a48,roughness:1}));
-      disc.rotation.x=-Math.PI/2+0.32;
-      disc.position.set(tx,groundHeightAt(tx,tz)+0.06,tz);
-      disc.receiveShadow=true;scene.add(disc);
-    }
-    /* mirante organizado no topo: deck, grade e placa fora da encosta */
-    var topY=groundHeightAt(-158,-112);
-    var deck=cyl(6.5,7,0.35,0x9a8a76,-158,topY+0.1,-112,scene,24);
-    deck.receiveShadow=true;
-    for(var gi2=0;gi2<10;gi2++){
-      var ga=gi2/10*Math.PI*2;
-      if(Math.abs(Math.sin(ga))<0.35&&Math.cos(ga)>0)continue; /* abertura da trilha */
-      cyl(0.05,0.05,1.05,0xd8dcd6,-158+Math.sin(ga)*6.1,topY+0.75,-112+Math.cos(ga)*6.1);
-    }
-    sign('MIRANTE DA QUEBRADA','#14532d','#ffffff',13,-158,topY+3.4,-119,0);
-    cyl(0.09,0.09,3,0x6b7280,-163,topY+1.4,-119);
-    cyl(0.09,0.09,3,0x6b7280,-153,topY+1.4,-119);
-  })();
-  sign('LADEIRA DO MORRO · MIRANTE','#f59e0b','#111827',9,-146,2.8,-74,Math.PI);
-  cyl(0.08,0.08,2.6,0x6b7280,-150,1.3,-74.2);cyl(0.08,0.08,2.6,0x6b7280,-142,1.3,-74.2);
-  var houseCols=[0xe8dcc8,0xd9a066,0xc96f4a,0xa8c3a0,0x9db8d2,0xe5c07b,0xd48ca6];
-  for(var lvl=0;lvl<4;lvl++){
-    [-182,-134].forEach(function(hx,side){
-      for(var hi2=0;hi2<2;hi2++){
-        var hz=-86-lvl*9-hi2*5,hy=groundHeightAt(hx,hz);
-        var hh=4.5+((lvl+hi2)%3);
-        var house=box(11,hh,8,houseCols[(lvl*2+hi2+side)%houseCols.length],
-          hx,hy+hh/2-1.2,hz);
-        house.castShadow=true;
-        box(2.2,1.1,2.2,0x2563eb,hx+2.5,hy+hh-0.6,hz-1.5); /* caixa d'água */
-        addCollider(hx,hz,11.4,8.4,'casa do morro');
+    var m=new THREE.Mesh(geo,pbrMat({map:cloneTex(groundTex,26,26),color:color,roughness:1},
+      cloneTex(concreteMaps.normal,26,26),cloneTex(concreteMaps.rough,26,26),0.55,0.2));
+    m.rotation.x=-Math.PI/2;m.position.set(H.x,0.02,H.z);
+    m.receiveShadow=true;scene.add(m);
+    /* curvas de nível claras: o relevo se lê de longe e no minimapa */
+    [0.82,0.62,0.42].forEach(function(f){
+      var pts=[];
+      for(var ai=0;ai<=40;ai++){
+        var a=ai/40*Math.PI*2,cx=H.x+Math.sin(a)*H.rx*f,cz=H.z+Math.cos(a)*H.rz*f;
+        pts.push(new THREE.Vector3(cx,groundHeightAt(cx,cz)+0.09,cz));
       }
+      var ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({color:0xe8f5c8,transparent:true,opacity:0.5}));
+      scene.add(ring);
+    });
+    /* pinheiros e pedras na encosta, fora da ladeira */
+    for(var pi=0;pi<14;pi++){
+      var pa=pi/14*Math.PI*2+0.35,pf=0.45+(pi%3)*0.17;
+      var px=H.x+Math.sin(pa)*H.rx*pf,pz=H.z+Math.cos(pa)*H.rz*pf;
+      if(Math.abs(px-H.x)<6&&pz>H.z)continue; /* ladeira livre */
+      var py=groundHeightAt(px,pz);
+      if(pi%3===2){
+        var rock=new THREE.Mesh(unitSphere,new THREE.MeshStandardMaterial({color:0x8a8f8a,roughness:1}));
+        rock.scale.set(0.9,0.6,0.8);rock.position.set(px,py+0.25,pz);
+        rock.castShadow=true;scene.add(rock);
+      }else{
+        cyl(0.09,0.13,1.1,0x6e4525,px,py+0.55,pz,scene,7);
+        var pine=new THREE.Mesh(new THREE.ConeGeometry(1.15,3.1,8),
+          new THREE.MeshStandardMaterial({color:0x2e7d46,roughness:0.95}));
+        pine.position.set(px,py+2.5,pz);pine.castShadow=true;scene.add(pine);
+      }
+    }
+  }
+  hillMesh(HILLS[0],0x93b06a); /* Morro da Quebrada: verde, bem visível */
+  hillMesh(HILLS[1],0x7fae5c); /* Morro da Roça, na área rural */
+  /* ladeira pavimentada subindo a encosta sul até o mirante */
+  (function(){
+    var H=HILLS[0];
+    for(var ti2=0;ti2<15;ti2++){
+      var z1=-71-ti2*2,z2=z1-2;
+      var y1=groundHeightAt(H.x,z1),y2=groundHeightAt(H.x,z2);
+      var segm=box(7,0.16,2.35,0x4a4f54,H.x,(y1+y2)/2+0.05,(z1+z2)/2);
+      segm.rotation.x=Math.atan2(y2-y1,2); /* norte mais alto: acompanha a subida */
+      segm.receiveShadow=true;
+      if(ti2%2===0){
+        var dash=box(0.32,0.05,1.1,0xffd23f,H.x,(y1+y2)/2+0.16,(z1+z2)/2);
+        dash.rotation.x=segm.rotation.x;
+      }
+    }
+    /* mirante organizado no topo: deck, grade e placa no topo, fora da encosta */
+    var topY=groundHeightAt(H.x,H.z);
+    var deck=cyl(6.5,7,0.35,0x9a8a76,H.x,topY+0.1,H.z,scene,24);
+    deck.receiveShadow=true;
+    for(var gi2=0;gi2<12;gi2++){
+      var ga=gi2/12*Math.PI*2;
+      if(Math.cos(ga)>0.72)continue; /* abertura da ladeira (sul) */
+      cyl(0.05,0.05,1.05,0xd8dcd6,H.x+Math.sin(ga)*6.1,topY+0.75,H.z+Math.cos(ga)*6.1);
+    }
+    sign('MIRANTE DA QUEBRADA','#14532d','#ffffff',12,H.x,topY+3.2,H.z-7.5,0);
+    cyl(0.09,0.09,3,0x6b7280,H.x-4.5,topY+1.3,H.z-7.6);
+    cyl(0.09,0.09,3,0x6b7280,H.x+4.5,topY+1.3,H.z-7.6);
+  })();
+  /* placa da entrada na rua plana, no pé do morro (nunca dentro dele) */
+  sign('LADEIRA DO MORRO · MIRANTE ↑','#f59e0b','#111827',10,-166,3,-69.5,Math.PI);
+  cyl(0.08,0.08,2.8,0x6b7280,-170.5,1.4,-69.7);cyl(0.08,0.08,2.8,0x6b7280,-161.5,1.4,-69.7);
+  /* casinhas na encosta leste/oeste, assentadas no relevo, longe da ladeira */
+  var houseCols=[0xe8dcc8,0xd9a066,0xc96f4a,0xa8c3a0,0x9db8d2,0xe5c07b];
+  for(var lvl=0;lvl<3;lvl++){
+    [-188,-144].forEach(function(hx,side){
+      var hz=-90-lvl*10,hy=groundHeightAt(hx,hz);
+      var hh=4.5+lvl;
+      var house=box(10,hh,8,houseCols[(lvl*2+side)%houseCols.length],hx,hy+hh/2-1.4,hz);
+      house.castShadow=true;
+      box(10.5,0.28,8.5,0xbfb6a4,hx,hy+hh-1.25,hz); /* laje */
+      box(2.2,1.1,2.2,0x2563eb,hx+2.5,hy+hh-0.55,hz-1.5); /* caixa d'água */
+      addCollider(hx,hz,10.4,8.4,'casa do morro');
     });
   }
-  for(var gp=0;gp<9;gp++){
-    var gz=-82-gp*3.6;
-    cyl(0.06,0.06,1.1,0xd8dcd6,-160.5,groundHeightAt(-160.5,gz)+0.55,gz);
-    cyl(0.06,0.06,1.1,0xd8dcd6,-149.5,groundHeightAt(-149.5,gz)+0.55,gz);
+  /* muretinhas brancas beirando a ladeira */
+  for(var gp=0;gp<8;gp++){
+    var gz=-76-gp*3;
+    cyl(0.06,0.06,1.1,0xd8dcd6,-170,groundHeightAt(-170,gz)+0.55,gz);
+    cyl(0.06,0.06,1.1,0xd8dcd6,-162,groundHeightAt(-162,gz)+0.55,gz);
   }
   /* --- rodovia do litoral (vertical, leste) + orla --- */
   road(192,0,17,256);dashes(192,-124,192,124);
@@ -2231,21 +2287,22 @@ HIDES.forEach(function(h){
   flat(146,-108,24,20,0x8a6a48,0.032);
   flat(172,-92,22,18,0x74a856,0.032);
   sign('ÁREA RURAL','#14532d','#ffffff',12,146,4.6,-80,0);
-  for(var row=0;row<6;row++)box(22,0.16,0.7,0x6e5233,146,0.1,-116+row*3.2);
-  for(var hb=0;hb<6;hb++){
-    var bale=cyl(0.85,0.85,1.3,0xd8b93a,140+hb*6.5,0.85,-88-(hb%2)*7,scene,12);
-    bale.rotation.z=Math.PI/2;addCollider(140+hb*6.5,-88-(hb%2)*7,1.8,1.8,'fardo de feno');
+  sign('MORRO DA ROÇA ↑','#14532d','#ffffff',10,168,3,-86,Math.PI);
+  cyl(0.08,0.08,2.8,0x6b7280,164,1.4,-86.2);cyl(0.08,0.08,2.8,0x6b7280,172,1.4,-86.2);
+  /* plantação no plano, a oeste do morro (nada enterrado na encosta) */
+  for(var row=0;row<6;row++)box(13,0.16,0.7,0x6e5233,143,0.1,-118+row*3.4);
+  for(var hb=0;hb<4;hb++){
+    var bale=cyl(0.85,0.85,1.3,0xd8b93a,141+hb*3.4,0.85,-86-(hb%2)*5,scene,12);
+    bale.rotation.z=Math.PI/2;addCollider(141+hb*3.4,-86-(hb%2)*5,1.8,1.8,'fardo de feno');
   }
-  for(var fp=0;fp<10;fp++){
-    cyl(0.06,0.06,1.15,0x8a5a33,134+fp*5.4,0.57,-79);
-    cyl(0.06,0.06,1.15,0x8a5a33,134+fp*5.4,0.57,-121);
-  }
-  box(50,0.09,0.09,0x8a5a33,158,1.02,-79);box(50,0.09,0.09,0x8a5a33,158,1.02,-121);
-  [[138,-96],[166,-112],[178,-84],[152,-120]].forEach(function(tp2){
-    cyl(0.16,0.24,3.2,0x6e4525,tp2[0],1.6,tp2[1],scene,8);
+  for(var fp=0;fp<10;fp++)cyl(0.06,0.06,1.15,0x8a5a33,134+fp*5.4,0.57,-79);
+  box(50,0.09,0.09,0x8a5a33,158,1.02,-79); /* cerca só na frente plana */
+  [[140,-96],[146,-112],[180,-84],[150,-120]].forEach(function(tp2){
+    var ty=groundHeightAt(tp2[0],tp2[1]);
+    cyl(0.16,0.24,3.2,0x6e4525,tp2[0],ty+1.6,tp2[1],scene,8);
     var crown=new THREE.Mesh(new THREE.SphereGeometry(2.1,10,8),
       new THREE.MeshStandardMaterial({color:0x2e7d46,roughness:0.95}));
-    crown.position.set(tp2[0],4.4,tp2[1]);crown.castShadow=true;scene.add(crown);
+    crown.position.set(tp2[0],ty+4.4,tp2[1]);crown.castShadow=true;scene.add(crown);
     addCollider(tp2[0],tp2[1],0.8,0.8,'árvore');
   });
 })();
@@ -3797,37 +3854,44 @@ function updateHUD(){
 }
 var mm=$('minimap').getContext('2d');
 function drawMinimap(){drawMap(mm,264,208);}
-function drawMap(mm,W,H){var sx=W/440,sz=H/272;
+function drawMap(mm,W,H){var sx=W/440,sz=H/272,u=W/264;
   function X(x){return (x+196)*sx;}function Z(z){return (z+136)*sz;}
   mm.fillStyle='#1a241c';mm.fillRect(0,0,W,H);
-  mm.fillStyle='#2c3a2e';mm.fillRect(0,0,X(-24),H); // favela side
-  mm.fillStyle='#232a33';mm.fillRect(X(-24),0,X(182)-X(-24),H); // metro side
+  mm.fillStyle='#2c3a2e';mm.fillRect(0,0,X(-24),H); // quebrada
+  mm.fillStyle='#232a33';mm.fillRect(X(-24),0,X(184)-X(-24),H); // centro
   mm.fillStyle='#e8d8a8';mm.fillRect(X(202),0,X(215)-X(202),H); // areia
   mm.fillStyle='#1d7fb8';mm.fillRect(X(215),0,W-X(215),H); // mar
   mm.fillStyle='#5d8a48';mm.fillRect(X(132),Z(-122),X(184)-X(132),Z(-78)-Z(-122)); // rural
   mm.fillStyle='#6e6257';mm.fillRect(X(132),Z(78),X(184)-X(132),Z(122)-Z(78)); // industrial
-  mm.fillStyle='#8a6a48';mm.beginPath();mm.ellipse(X(-158),Z(-112),(X(-120)-X(-196))/2,(Z(-81)-Z(-143))/2,0,0,7);mm.fill(); // morro escalável
-  mm.strokeStyle='#4b5563';mm.lineCap='round';
-  function line(x1,z1,x2,z2,w){mm.lineWidth=w;mm.beginPath();mm.moveTo(X(x1),Z(z1));mm.lineTo(X(x2),Z(z2));mm.stroke();}
-  line(-182,0,182,0,11);
-  [-132,-96,-60].forEach(function(x){line(x,-104,x,104,7);});
-  [-68,68].forEach(function(z){line(-170,z,-24,z,7);line(-6,z,180,z,9);});
-  [36,86,136].forEach(function(x){line(x,-114,x,114,9);});
-  line(192,-126,192,126,10); /* rodovia do litoral */
-  line(-155,-80,-155,-112,6); /* trilha/ladeira do morro até o mirante */
-  mm.fillStyle='#b9f26d';mm.font='bold 13px Archivo,Arial';mm.textAlign='center';
-  HIDES.forEach(function(h){mm.beginPath();mm.arc(X(h.x),Z(h.z),6,0,7);mm.strokeStyle='#b9f26d';mm.lineWidth=2;mm.stroke();});
-  mm.fillStyle='#ffd23f';
-  WORKSHOPS.forEach(function(w){mm.fillText('⚒',X(w.x),Z(w.z)+5);});
-  mm.fillStyle='#7dd3fc';mm.fillText('⛽',X(FUEL.x),Z(FUEL.z)+5);
+  /* relevos com curvas de nível: morro se lê como morro */
+  HILLS.forEach(function(Hh){
+    [1,0.68,0.38].forEach(function(f,i){
+      mm.fillStyle=i===0?'#7d9a55':(i===1?'#93b06a':'#b5cf8a');
+      mm.beginPath();mm.ellipse(X(Hh.x),Z(Hh.z),Hh.rx*f*sx,Hh.rz*f*sz,0,0,7);mm.fill();
+    });
+  });
+  mm.strokeStyle='#59636e';mm.lineCap='round';
+  function line(x1,z1,x2,z2,w){mm.lineWidth=w*u;mm.beginPath();mm.moveTo(X(x1),Z(z1));mm.lineTo(X(x2),Z(z2));mm.stroke();}
+  line(-182,0,182,0,10);
+  [-132,-96,-60].forEach(function(x){line(x,-104,x,104,6);});
+  [-68,68].forEach(function(z){line(-170,z,-24,z,6);line(-6,z,180,z,8);});
+  [36,86,136].forEach(function(x){line(x,-114,x,114,8);});
+  mm.strokeStyle='#3f4a55';line(192,-126,192,126,10); /* rodovia do litoral */
+  mm.strokeStyle='#e8d8a8';line(-166,-68,-166,-100,5); /* ladeira do mirante */
+  line(168,-86,168,-106,4); /* subida do Morro da Roça */
+  HIDES.forEach(function(h){mm.beginPath();mm.arc(X(h.x),Z(h.z),5*u,0,7);mm.strokeStyle='#b9f26d';mm.lineWidth=2*u;mm.stroke();});
+  mm.textAlign='center';
+  mm.fillStyle='#ffd23f';mm.font='bold '+(15*u)+'px Archivo,Arial';
+  WORKSHOPS.forEach(function(w){mm.fillText('⚒',X(w.x),Z(w.z)+5*u);});
+  mm.fillStyle='#7dd3fc';mm.fillText('⛽',X(FUEL.x),Z(FUEL.z)+5*u);
   if(S.objectiveTarget){
-    mm.fillStyle='#ffd23f';mm.beginPath();mm.arc(X(S.objectiveTarget.x),Z(S.objectiveTarget.z),6+Math.sin(S.time*6)*2,0,7);mm.fill();
-    mm.fillStyle='#111';mm.beginPath();mm.arc(X(S.objectiveTarget.x),Z(S.objectiveTarget.z),2.6,0,7);mm.fill();
+    mm.fillStyle='#ffd23f';mm.beginPath();mm.arc(X(S.objectiveTarget.x),Z(S.objectiveTarget.z),(6+Math.sin(S.time*6)*2)*u,0,7);mm.fill();
+    mm.fillStyle='#111';mm.beginPath();mm.arc(X(S.objectiveTarget.x),Z(S.objectiveTarget.z),2.6*u,0,7);mm.fill();
   }
-  police.forEach(function(p){mm.fillStyle=(Math.floor(S.time*2)%2)?'#ef4444':'#3b82f6';mm.beginPath();mm.arc(X(p.x),Z(p.z),5,0,7);mm.fill();});
+  police.forEach(function(p){mm.fillStyle=(Math.floor(S.time*2)%2)?'#ef4444':'#3b82f6';mm.beginPath();mm.arc(X(p.x),Z(p.z),5*u,0,7);mm.fill();});
   if(S.onFoot){ /* sua moto marcada no mapa: motinha preta/cinza */
     var bx=X(S.onFoot.bike.x),bz=Z(S.onFoot.bike.z);
-    mm.save();mm.translate(bx,bz);
+    mm.save();mm.translate(bx,bz);mm.scale(u,u);
     mm.fillStyle='rgba(255,255,255,.92)';mm.beginPath();mm.arc(0,0,10,0,7);mm.fill();
     mm.strokeStyle='#22262b';mm.lineWidth=2.4;mm.lineCap='round';
     mm.beginPath();mm.arc(-5,3,3.4,0,7);mm.stroke();
@@ -3838,16 +3902,26 @@ function drawMap(mm,W,H){var sx=W/440,sz=H/272;
     mm.fillText('SUA MOTO',0,19);
     mm.restore();
   }
-  // player arrow
-  mm.save();mm.translate(X(S.pos.x),Z(S.pos.z));mm.rotate(Math.atan2(Math.sin(S.heading),-Math.cos(S.heading))); /* seta aponta pra onde a moto vai no mapa */
-  mm.fillStyle='#fff';mm.beginPath();mm.moveTo(0,-9);mm.lineTo(6,7);mm.lineTo(0,3.5);mm.lineTo(-6,7);mm.closePath();mm.fill();mm.restore();
-  mm.fillStyle='rgba(255,255,255,.75)';mm.font='bold 11px Archivo,Arial';mm.textAlign='left';
-  mm.fillStyle='rgba(255,255,255,.85)';mm.font='bold 10px Archivo,Arial';
-  mm.fillText('MORRO · MIRANTE',X(-158),Z(-112));mm.fillText('RURAL',X(158),Z(-100));
-  mm.fillText('INDUSTRIAL',X(158),Z(100));mm.fillText('RODOVIA',X(192),Z(52));
-  mm.fillText('PRAIA',X(208),Z(-52));
-  mm.fillStyle='rgba(255,255,255,.75)';mm.font='bold 11px Archivo,Arial';mm.textAlign='left';
-  mm.fillText('QUEBRADA',8,16);mm.textAlign='right';mm.fillText('CENTRO',X(178),16);
+  /* seta do jogador, grande e com contorno */
+  mm.save();mm.translate(X(S.pos.x),Z(S.pos.z));mm.rotate(Math.atan2(Math.sin(S.heading),-Math.cos(S.heading)));mm.scale(u,u);
+  mm.fillStyle='#fff';mm.strokeStyle='#111';mm.lineWidth=1.6;
+  mm.beginPath();mm.moveTo(0,-10);mm.lineTo(7,8);mm.lineTo(0,4);mm.lineTo(-7,8);mm.closePath();mm.fill();mm.stroke();mm.restore();
+  /* nomes grandes com contorno escuro: legível no celular */
+  function label(txt,x,z,size,align){
+    mm.font='900 '+(size*u)+'px Archivo,Arial';mm.textAlign=align||'center';
+    mm.lineWidth=3.4*u;mm.strokeStyle='rgba(8,12,10,.85)';
+    mm.strokeText(txt,X(x),Z(z));mm.fillStyle='#fff';mm.fillText(txt,X(x),Z(z));
+  }
+  label('MORRO',-166,-98,15);
+  label('RURAL',152,-84,14);
+  label('INDUSTRIAL',158,100,13);
+  label('PRAIA',208,-52,11);
+  label('QUEBRADA',-172,124,13.5,'left');
+  label('CENTRO',86,124,13.5);
+  mm.save();mm.translate(X(192),Z(40));mm.rotate(-Math.PI/2);
+  mm.font='900 '+(12*u)+'px Archivo,Arial';mm.textAlign='center';
+  mm.lineWidth=3.4*u;mm.strokeStyle='rgba(8,12,10,.85)';
+  mm.strokeText('RODOVIA',0,0);mm.fillStyle='#fff';mm.fillText('RODOVIA',0,0);mm.restore();
 }
 
 /* ---------- jobs ---------- */
@@ -6192,7 +6266,7 @@ window.__quebradaLivre={
   S:S,input:input,WORKSHOPS:WORKSHOPS,traffic:traffic,police:police,
   place:function(x,z,heading,speed){
     resetCrash();
-    S.pos.set(x,0,z);S.heading=heading;S.speed=speed||0;
+    S.pos.set(x,groundHeightAt(x,z),z);S.heading=heading;S.speed=speed||0;
     S.pitch=0;S.pitchVel=0;S.lean=0;S.crashGrace=0;
     playerGroup.position.copy(S.pos);playerGroup.rotation.y=S.heading;
     pitchPivot.rotation.set(0,0,0);
@@ -6215,7 +6289,7 @@ window.__quebradaLivre={
   nearestWorkshop:nearestWorkshop,workshopHere:workshopHere,
   switchVehicle:switchVehicle,buyVehicle:buyVehicle,vehicleState:vehicleState,
   openVehicles:openVehicles,openCharacter:openCharacter,setCharacter:setCharacter,
-  remountBike:remountBike,dismountBike:dismountBike,showMenu:showMenu,heli:heli,bumps:bumps,RADARS:RADARS,startGame:startGame
+  remountBike:remountBike,dismountBike:dismountBike,showMenu:showMenu,heli:heli,bumps:bumps,RADARS:RADARS,startGame:startGame,groundHeightAt:groundHeightAt,HILLS:HILLS
 };
 requestAnimationFrame(frame);
 })();
