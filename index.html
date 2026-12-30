@@ -53,7 +53,7 @@
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
   #toast{position:absolute;left:50%;top:calc(128px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:9px 18px;font-weight:800;font-size:15px;opacity:0;transition:opacity .25s;max-width:88vw;text-align:center}
   #toast.show{opacity:1}
-  #interact{position:absolute;left:50%;bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);pointer-events:auto;background:#ffd23f;color:#191204;border:0;border-radius:99px;padding:13px 24px;font-size:16px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  #interact{position:absolute;left:50%;bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);pointer-events:auto;background:#ffd23f;color:#191204;border:0;border-radius:99px;padding:13px 24px;font-size:16px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.45);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
   #getUp{position:absolute;left:50%;bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);pointer-events:auto;background:#ff5142;color:#fff;border:3px solid #fff;border-radius:99px;padding:15px 26px;font-size:17px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.55);white-space:nowrap}
   #getUp:active{transform:translateX(-50%) scale(.96)}
   #crashFlash{position:fixed;inset:0;pointer-events:none;z-index:6;background:radial-gradient(ellipse at center,transparent 52%,rgba(190,30,20,.55) 100%);opacity:0}
@@ -88,8 +88,9 @@
     /* respiro acima da barra inferior do app/Android, sem empurrar os botões pra meio da tela */
     #touch{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #speedo{bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #interact{bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #getUp{bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    /* botão de contexto acima do velocímetro, sem cobrir o KM/H */
+    #interact{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:15px;padding:12px 20px}
+    #getUp{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
   /* overlays */
   .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(180deg,rgba(5,8,10,.12),rgba(5,8,10,.55))}
@@ -247,7 +248,8 @@
     .menuSideBtn small{display:none}
     .menuFoot .hint{display:none}
     .sidePanel{align-items:flex-end;padding:10px}
-    .sidePanel .card{max-width:none;max-height:68dvh}
+    /* painel mais baixo: o preview do personagem/veículo aparece em cima */
+    .sidePanel .card{max-width:none;max-height:54dvh}
   }
   @media (max-height:520px){
     .menuLogo h1{font-size:28px}.menuBadge{width:42px;height:42px}
@@ -1127,8 +1129,17 @@ function alphaShadow(mesh,alpha,rx,ry){
 var unitSphere=new THREE.SphereGeometry(1,18,12);
 function ell(rx,ry,rz,material,x,y,z,parent){
   var m=new THREE.Mesh(unitSphere,material);
+  /* o tamanho do elipsoide mora na escala: guardar a base pra quem
+     quiser engrossar/afinar multiplicar, nunca substituir (senão a
+     peça vira uma esfera de raio 1, um balão de 2 m) */
+  m.userData.baseScale={x:rx,y:ry,z:rz};
   m.scale.set(rx,ry,rz);m.position.set(x||0,y||0,z||0);
   m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;
+}
+function ellScale(m,fx,fy,fz){
+  if(!m)return;
+  var b=m.userData.baseScale||{x:m.scale.x,y:m.scale.y,z:m.scale.z};
+  m.scale.set(b.x*fx,b.y*fy,b.z*fz);
 }
 var rboxCache={};
 function rboxGeo(w,h,d,r){
@@ -2776,23 +2787,25 @@ function applyCharacterShape(root){
   /* silhuetas vestidas bem diferentes: ela cintura marcada e quadril,
      ele ombros/peito largos e braços/pernas mais grossos */
   if(p.torsoMesh)p.torsoMesh.scale.set(fem?0.88:1.05,1,fem?0.78:0.88);
-  if(p.chest)p.chest.scale.set(fem?0.92:1.12,fem?0.98:1.04,fem?0.95:1);
-  if(p.waist)p.waist.scale.set(fem?0.78:1,1,fem?0.82:0.95);
-  p.hips.scale.set(fem?1.14:0.92,1,fem?1.02:0.92);
+  /* chest/waist/hips/shoulder/headMesh são elipsoides (ell): o fator
+     multiplica o tamanho base via ellScale, nunca substitui a escala */
+  ellScale(p.chest,fem?0.92:1.12,fem?0.98:1.04,fem?0.95:1);
+  ellScale(p.waist,fem?0.78:1,1,fem?0.82:0.95);
+  ellScale(p.hips,fem?1.14:0.92,1,fem?1.02:0.92);
   if(p.belt)p.belt.scale.set(fem?1.08:0.96,1,1);
   if(p.neck)p.neck.scale.set(fem?0.82:1.08,1,fem?0.82:1.08);
   p.arms.forEach(function(a){
     var thick=fem?0.88:1.1;
     a.upper.scale.set(thick,1,thick);
     a.fore.scale.set(fem?0.88:1.1,1,fem?0.88:1.1);
-    if(a.shoulder)a.shoulder.scale.set(fem?0.9:1.12,fem?0.94:1.05,fem?0.92:1.05);
+    ellScale(a.shoulder,fem?0.9:1.12,fem?0.94:1.05,fem?0.92:1.05);
   });
   p.legs.forEach(function(l){
     var thick=fem?0.94:1.08;
     l.thigh.scale.set(thick,1,thick);
     l.shin.scale.set(fem?0.9:1.1,1,fem?0.9:1.1);
   });
-  if(root.userData.headMesh)root.userData.headMesh.scale.set(fem?0.94:1,fem?0.97:1,fem?0.94:1);
+  ellScale(root.userData.headMesh,fem?0.94:1,fem?0.97:1,fem?0.94:1);
 }
 function buildCar(paint,style,police,kind){
   kind=kind||'hatch';
@@ -3102,7 +3115,7 @@ function buyVehicle(key){
 }
 function setHeadgear(k,quiet){
   if(!HEADGEAR[k])return;
-  S.headgear=k;applyHeadgear();
+  S.headgear=k;applyCharacter(); /* óculos/boné da skin dependem do "sem nada" */
   if(!quiet){
     toast(HEADGEAR[k].icon+' Visual: '+HEADGEAR[k].name+
       (k==='sem'?' — cuidado: sem capacete a polícia vem atrás!':''),3000);
@@ -3826,7 +3839,7 @@ function drawMap(mm,W,H){var sx=W/440,sz=H/272;
     mm.restore();
   }
   // player arrow
-  mm.save();mm.translate(X(S.pos.x),Z(S.pos.z));mm.rotate(Math.atan2(Math.sin(S.heading),-Math.cos(S.heading))+Math.PI);
+  mm.save();mm.translate(X(S.pos.x),Z(S.pos.z));mm.rotate(Math.atan2(Math.sin(S.heading),-Math.cos(S.heading))); /* seta aponta pra onde a moto vai no mapa */
   mm.fillStyle='#fff';mm.beginPath();mm.moveTo(0,-9);mm.lineTo(6,7);mm.lineTo(0,3.5);mm.lineTo(-6,7);mm.closePath();mm.fill();mm.restore();
   mm.fillStyle='rgba(255,255,255,.75)';mm.font='bold 11px Archivo,Arial';mm.textAlign='left';
   mm.fillStyle='rgba(255,255,255,.85)';mm.font='bold 10px Archivo,Arial';
@@ -4092,7 +4105,7 @@ function updatePolice(dt){
     var tmp={x:nx,z:nz};
     if(collideCircle(tmp,p.kind==='moto'||p.kind==='rocam'?0.8:1.5)){p.speed*=0.45;p.heading+=0.7*dt*8;}
     p.x=tmp.x;p.z=tmp.z;
-    p.g.position.set(p.x,0,p.z);p.g.rotation.y=p.heading;
+    p.g.position.set(p.x,groundHeightAt(p.x,p.z),p.z);p.g.rotation.y=p.heading; /* sobe o morro atrás, sem afundar no relevo */
     p.g.userData.wheels.forEach(function(w){w.rotation.x+=p.speed*dt/0.36;});
     if(p.g.userData.lights){
       var phase=Math.floor(S.time*2.2+idx)%2===0;
@@ -4227,7 +4240,7 @@ function syncTrailerMesh(bx,bz,bheading,spd,dt){
   var d=Math.sqrt(dx*dx+dz*dz)||0.001,L=2.5;
   trailerState.x=hitchX+dx/d*L;trailerState.z=hitchZ+dz/d*L;
   trailerState.heading=Math.atan2(hitchX-trailerState.x,hitchZ-trailerState.z);
-  trailer.position.set(trailerState.x,0,trailerState.z);
+  trailer.position.set(trailerState.x,groundHeightAt(trailerState.x,trailerState.z),trailerState.z);
   trailer.rotation.y=trailerState.heading;
   trailer.userData.wheels.forEach(function(w){w.rotation.x+=spd*dt/0.32;});
 }
@@ -4440,6 +4453,11 @@ function enterOnFoot(c){
 }
 function dismountBike(){
   if(S.crash||S.mode!=='playing')return false;
+  /* o carro não tem piloto modelado: descer dele deixaria o jogador invisível */
+  if(!S.onFoot&&VEHICLES[S.vehicle].type==='carro'){
+    toast('No carro não dá pra descer e empurrar — isso é coisa de moto. 🏍',3000);
+    return false;
+  }
   if(S.onFoot){
     var f=S.onFoot;
     if(f.pushing){
@@ -4994,7 +5012,7 @@ function checkInteract(){
     if(S.money<cost){toast('Sem grana pro combustível — faz um trabalho no celular.');return;}
     S.money-=cost;S.fuel=1;toast('Tanque cheio. Bora rodar!');beep(740,0.15,'sine',0.12);
   }});
-  if(!opts.length&&Math.abs(S.speed)<2.5&&S.mode==='playing')
+  if(!opts.length&&Math.abs(S.speed)<2.5&&S.mode==='playing'&&VEHICLES[S.vehicle].type!=='carro')
     opts.push({label:'🚶 Descer e empurrar',fn:dismountBike});
   var btn=$('interact');
   if(opts.length&&S.mode==='playing'){
@@ -5076,11 +5094,14 @@ function updateCamera(dt){
   }
   if(S.preview&&S.mode==='panel'){
     var pa=S.heading+2.35+Math.sin(S.time*0.25)*0.14;
-    var pd=S.preview==='character'?4.1:5.6;
-    back.set(S.pos.x+Math.sin(pa)*pd,S.pos.y+(S.preview==='character'?1.75:2.1),S.pos.z+Math.cos(pa)*pd);
+    var pd=S.preview==='character'?5.0:6.2;
+    back.set(S.pos.x+Math.sin(pa)*pd,S.pos.y+(S.preview==='character'?2.3:2.5),S.pos.z+Math.cos(pa)*pd);
   }
   camPos.lerp(back,camDrag.id!==null?1-Math.pow(1e-9,dt):1-Math.pow(0.0018,dt));
   camera.position.copy(camPos);
+  /* nunca dentro da encosta do morro */
+  var camGroundY=groundHeightAt(camera.position.x,camera.position.z)+0.55;
+  if(camera.position.y<camGroundY)camera.position.y=camGroundY;
   if(S.shake>0){
     S.shake=Math.max(0,S.shake-dt*1.8);
     camera.position.x+=(rand()-0.5)*S.shake*0.7;
@@ -5090,7 +5111,7 @@ function updateCamera(dt){
   if(camMode===2&&S.mode!=='menu'){
     look=new THREE.Vector3(
       camPos.x+Math.sin(ang)*10,
-      clamp(1.55+camH*0.45,0.2,5.5)+Math.max(0,S.pitch)*0.02,
+      S.pos.y+clamp(1.55+camH*0.45,0.2,5.5)+Math.max(0,S.pitch)*0.02, /* no morro, olha na altura do piloto */
       camPos.z+Math.cos(ang)*10);
   }else{
     var dx=S.pos.x-camPos.x,dz=S.pos.z-camPos.z,dl=Math.sqrt(dx*dx+dz*dz)||1;
@@ -5101,7 +5122,8 @@ function updateCamera(dt){
       S.pos.z+dz/dl*ahead);
   }
   if(S.preview&&S.mode==='panel')
-    look=new THREE.Vector3(S.pos.x,S.pos.y+(S.preview==='character'?1.12:0.85),S.pos.z);
+    /* alvo baixo = piloto/moto no terço de cima, acima do painel no celular */
+    look=new THREE.Vector3(S.pos.x,S.pos.y+(S.preview==='character'?0.1:0.0),S.pos.z);
   camera.lookAt(look);
   if(S.shake>0.02)camera.rotation.z+=(rand()-0.5)*S.shake*0.055;
   var targetFov=62+clamp(Math.abs(S.speed)/38,0,1)*10;
