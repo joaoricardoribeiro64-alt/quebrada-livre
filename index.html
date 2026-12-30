@@ -284,8 +284,8 @@
 <div id="hud" class="hidden">
   <div id="leftHud">
     <canvas id="minimap" width="264" height="208"></canvas>
-    <div id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-    <div id="wantedLabel"></div>
+    <div id="stars" class="hidden"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <div id="wantedLabel" class="hidden"></div>
     <div id="escapeWrap"><div id="escapeBar"></div></div>
     <div id="stats" class="plate">
       <div id="respect">RESPEITO 0</div>
@@ -350,7 +350,7 @@
     <main class="menuGrid">
       <button class="menuCard play" id="btnPlay">
         <span class="art artPlay" aria-hidden="true">
-          <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMax slice">
+          <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet">
             <g fill="rgba(20,32,44,.55)"><rect x="8" y="92" width="42" height="150"/><rect x="56" y="64" width="34" height="178"/><rect x="238" y="76" width="38" height="166"/><rect x="282" y="110" width="32" height="132"/></g>
             <g fill="rgba(255,233,168,.9)"><rect x="66" y="84" width="7" height="9"/><rect x="66" y="108" width="7" height="9"/><rect x="250" y="98" width="7" height="9"/><rect x="250" y="124" width="7" height="9"/><rect x="20" y="116" width="7" height="9"/></g>
             <path d="M0 242 L320 242 L320 300 L0 300 Z" fill="rgba(18,22,26,.88)"/>
@@ -359,27 +359,28 @@
               <circle cx="104" cy="238" r="34" fill="none"/><circle cx="226" cy="238" r="34" fill="none"/>
               <path d="M104 238 L150 184 L198 184 L226 238 M150 184 L132 238 L190 238 M198 184 L214 156"/>
             </g>
-            <path d="M128 182 Q166 158 202 178 L188 198 Q154 202 128 182Z" fill="#d92323"/>
-            <circle cx="166" cy="128" r="21" fill="#ffd23f"/>
-            <path d="M166 150 L152 188 M166 156 L206 166 M152 188 L128 224 M152 188 L190 218" stroke="#173a5e" stroke-width="17" stroke-linecap="round" fill="none"/>
+            <path d="M128 182 Q166 158 202 178 L188 198 Q154 202 128 182Z" fill="#ff2e88"/>
+            <circle cx="166" cy="128" r="19" fill="#00c2a8"/>
+            <path d="M166 150 L152 188 M166 156 L206 166 M152 188 L128 224 M152 188 L190 218" stroke="#7c3aed" stroke-width="15" stroke-linecap="round" fill="none"/>
           </svg>
         </span>
         <span class="label"><b>JOGAR</b><span>Cidade aberta: grau, trabalhos, oficina e fuga da polícia</span></span>
       </button>
       <button class="menuCard vehicles" id="btnMenuVehicles">
         <span class="art artVehicles" aria-hidden="true">
-          <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMax slice">
+          <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet">
             <path d="M22 70 L298 70 M42 70 L42 242 M278 70 L278 242" stroke="rgba(255,210,63,.85)" stroke-width="9" stroke-linecap="round"/>
             <path d="M0 242 L320 242 L320 300 L0 300Z" fill="rgba(8,11,14,.92)"/>
             <g stroke="#dfe6ec" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="92" cy="226" r="30"/><circle cx="196" cy="226" r="30"/>
               <path d="M92 226 L130 178 L172 178 L196 226 M130 178 L116 226 L168 226"/>
             </g>
-            <path d="M116 176 Q146 156 176 174 L164 192 Q136 194 116 176Z" fill="#2456c9"/>
+            <path d="M116 176 Q146 156 176 174 L164 192 Q136 194 116 176Z" fill="#ff7a1a"/>
             <g stroke="#8a939e" stroke-width="9" fill="none" stroke-linecap="round">
               <circle cx="238" cy="232" r="22"/><path d="M238 232 L262 196 L292 232"/>
             </g>
-            <path d="M252 194 Q272 182 288 196 L278 208 Q262 208 252 194Z" fill="#d92323"/>
+            <path d="M252 194 Q272 182 288 196 L278 208 Q262 208 252 194Z" fill="#22c55e"/>
+            <g><path d="M196 150 Q210 118 248 114 L286 118 Q306 126 308 150 L308 172 L196 172Z" fill="#06b6d4"/><rect x="222" y="122" width="52" height="24" rx="6" fill="#0e2a3a"/><circle cx="222" cy="174" r="15" fill="#10151a"/><circle cx="222" cy="174" r="7" fill="#dfe6ec"/><circle cx="284" cy="174" r="15" fill="#10151a"/><circle cx="284" cy="174" r="7" fill="#dfe6ec"/></g>
             <text x="160" y="52" text-anchor="middle" font-family="Archivo,Arial" font-size="16" font-weight="900" fill="#ffd23f" letter-spacing="1">GARAGEM</text>
           </svg>
         </span>
@@ -387,13 +388,13 @@
       </button>
       <button class="menuCard character" id="btnMenuCharacter">
         <span class="art artCharacter" aria-hidden="true">
-          <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMax slice">
-            <circle cx="160" cy="104" r="47" fill="#ffd23f"/>
-            <path d="M118 102 Q160 78 204 102 L198 126 Q160 112 124 126Z" fill="#17202a"/>
-            <path d="M104 268 L118 176 Q160 152 202 176 L216 268 L184 268 L172 214 L148 214 L136 268Z" fill="#2456c9"/>
-            <path d="M118 184 L78 238 M202 184 L244 232" stroke="#2456c9" stroke-width="24" stroke-linecap="round"/>
+          <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet">
+            <circle cx="160" cy="104" r="34" fill="#f2b183"/>
+            <path d="M128 100 Q160 76 192 100 L188 118 Q160 106 132 118Z" fill="#17202a"/>
+            <path d="M122 268 L132 172 Q160 156 188 172 L198 268 L176 268 L168 212 L152 212 L144 268Z" fill="#17181c"/>
+            <path d="M132 182 L102 236 M188 182 L220 232" stroke="#17181c" stroke-width="15" stroke-linecap="round"/>
             <path d="M160 158 L160 214" stroke="#f3f4f6" stroke-width="7" stroke-linecap="round"/>
-            <path d="M124 268 L148 268 M172 268 L198 268" stroke="#f3f4f6" stroke-width="13" stroke-linecap="round"/>
+            <path d="M132 268 L152 268 M168 268 L190 268" stroke="#f3f4f6" stroke-width="13" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="label"><b>PERSONAGEM</b><span id="menuCharacterName">Feminino ou masculino, cabelo e capacete</span></span>
@@ -487,7 +488,7 @@ var S={
   mission:0, job:null, camMode:0, night:false, rain:false, muted:false,
   fallen:0, shake:0, time:0, interact:null, washProgress:0,
   crash:null, crashGrace:0, damage:0, route:null, currentWorkshop:null, workshopArmed:true,
-  headgear:'capacete', maneuverHeat:0, maneuverWantedAt:-99, maneuverWarnAt:-99,
+  headgear:'sem', maneuverHeat:0, maneuverWantedAt:-99, maneuverWarnAt:-99,
   vehicle:'leve', trailerOwned:false, trailerOn:false,
   owned:{leve:true}, paint:0x1f8a70, wheels:'original', exhaust:'original',
   suspension:'original', camber:0, parts:{bau:false,led:false,protetor:false},
@@ -1365,12 +1366,15 @@ function nearWorkshopPlot(x,z,pad){
   return WORKSHOPS.some(function(w){return Math.abs(x-w.x)<17+(pad||0)&&Math.abs(z-w.z)<17+(pad||0);});
 }
 var BOUNDS={x:214,z:128};
-/* relevo: ladeira do morro (x≈-150) sobe até o mirante; resto é plano */
+/* relevo sólido e escalável: morro suave (centro -158,-112) que sobe de
+   qualquer lado até o mirante no topo; longe das ruas (z=-68 fica plana).
+   Jogador, moto e câmera usam esta altura: ninguém atravessa a montanha. */
 function groundHeightAt(x,z){
-  if(x>-172&&x<-128&&z<-104)return 10;
-  if(x>-159&&x<-141&&z<=-68&&z>=-106)
-    return clamp((-68-z)/38,0,1)*10;
-  return 0;
+  var dx=(x+158)/38,dz=(z+112)/31;
+  var d=Math.sqrt(dx*dx+dz*dz);
+  if(d>=1)return 0;
+  var h=13.5*Math.pow(Math.cos(d*Math.PI)*0.5+0.5,1.15);
+  return 11*Math.tanh(h/11); /* topo achatado = mirante */
 }
 // ground: terra e grama rala com textura de verdade
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(620,460),
@@ -1394,9 +1398,10 @@ var terraceMat=pbrMat({map:cloneTex(groundTex,30,3),color:0xc4a888,roughness:1},
 var terraceMat2=pbrMat({map:cloneTex(groundTex,30,3),color:0xb59a78,roughness:1},
   cloneTex(concreteMaps.normal,30,3),cloneTex(concreteMaps.rough,30,3),0.6,0.2);
 for(var hi=0;hi<5;hi++){
-  var hill=box(190,3+hi*3.2,16,hi%2?terraceMat:terraceMat2,-95,(3+hi*3.2)/2,-96-hi*13);
+  /* só cenário de fundo, além dos limites jogáveis: nenhuma placa/rua dentro */
+  var hill=box(240,3+hi*3.4,18,hi%2?terraceMat:terraceMat2,-70,(3+hi*3.4)/2,-152-hi*15);
   hill.castShadow=false;
-  var hill2=box(190,3+hi*3.2,16,hi%2?terraceMat2:terraceMat,-95,(3+hi*3.2)/2,96+hi*13);
+  var hill2=box(240,3+hi*3.4,18,hi%2?terraceMat2:terraceMat,-70,(3+hi*3.4)/2,152+hi*15);
   hill2.castShadow=false;
 }
 function road(x,z,w,d,ry){
@@ -2076,7 +2081,7 @@ var BLITZ={x:-18,z:0};
 // hide zones
 var HIDES=[{x:-114,z:-52,name:'beco da quebrada'},{x:112,z:52,name:'estacionamento do centro'},{x:-78,z:84,name:'terreno atrás da padaria'}];
 HIDES.forEach(function(h){
-  var ring=new THREE.Mesh(new THREE.RingGeometry(4.6,5.4,36),new THREE.MeshBasicMaterial({color:0xb9f26d,transparent:true,opacity:0.5,side:THREE.DoubleSide}));
+  var ring=new THREE.Mesh(new THREE.RingGeometry(2.6,3.1,36),new THREE.MeshBasicMaterial({color:0xb9f26d,transparent:true,opacity:0.5,side:THREE.DoubleSide}));
   ring.rotation.x=-Math.PI/2;ring.position.set(h.x,0.07,h.z);scene.add(ring);h.ring=ring;
 });
 /* ---------- expansão do mapa: morro, rodovia, orla, industrial e rural ---------- */
@@ -2099,18 +2104,49 @@ HIDES.forEach(function(h){
     }
     addCollider(x,z,0.7,0.7,'palmeira');
   }
-  /* --- morro da favela: ladeira, casas em níveis e mirante --- */
-  var ramp=box(16,0.35,41,0x3a3f45,-150,4.85,-87);
-  ramp.rotation.x=Math.atan2(10,38);
-  var plateau=box(46,10,24,0xb59a78,-150,5,-115);plateau.castShadow=false;
-  flat(-150,-115,46,24,0x8f8578,10.03);
-  sign('MIRANTE DA QUEBRADA','#14532d','#ffffff',13,-150,12.2,-124,0);
-  sign('LADEIRA DO MORRO','#f59e0b','#111827',8,-139,2.6,-66,Math.PI);
+  /* --- morro da favela: terreno escalável, trilha, casas e mirante --- */
+  (function(){
+    var seg=56,size=96;
+    var geo=new THREE.PlaneGeometry(size,size,seg,seg);
+    var posA=geo.attributes.position;
+    for(var vi=0;vi<posA.count;vi++){
+      var wx=-158+posA.getX(vi),wz=-112-posA.getY(vi);
+      posA.setZ(vi,groundHeightAt(wx,wz));
+    }
+    geo.computeVertexNormals();
+    var hillMesh=new THREE.Mesh(geo,pbrMat({map:cloneTex(groundTex,30,30),color:0xbfae8e,roughness:1},
+      cloneTex(concreteMaps.normal,30,30),cloneTex(concreteMaps.rough,30,30),0.55,0.2));
+    hillMesh.rotation.x=-Math.PI/2;hillMesh.position.set(-158,0.02,-112);
+    hillMesh.receiveShadow=true;scene.add(hillMesh);
+    /* trilha de terra subindo a encosta sul até o mirante */
+    for(var ti2=0;ti2<=14;ti2++){
+      var tz=-80-ti2*2.3,tx=-155+Math.sin(ti2*0.55)*3.2;
+      var disc=new THREE.Mesh(new THREE.CircleGeometry(2.6,14),
+        new THREE.MeshStandardMaterial({color:0x8a6a48,roughness:1}));
+      disc.rotation.x=-Math.PI/2+0.32;
+      disc.position.set(tx,groundHeightAt(tx,tz)+0.06,tz);
+      disc.receiveShadow=true;scene.add(disc);
+    }
+    /* mirante organizado no topo: deck, grade e placa fora da encosta */
+    var topY=groundHeightAt(-158,-112);
+    var deck=cyl(6.5,7,0.35,0x9a8a76,-158,topY+0.1,-112,scene,24);
+    deck.receiveShadow=true;
+    for(var gi2=0;gi2<10;gi2++){
+      var ga=gi2/10*Math.PI*2;
+      if(Math.abs(Math.sin(ga))<0.35&&Math.cos(ga)>0)continue; /* abertura da trilha */
+      cyl(0.05,0.05,1.05,0xd8dcd6,-158+Math.sin(ga)*6.1,topY+0.75,-112+Math.cos(ga)*6.1);
+    }
+    sign('MIRANTE DA QUEBRADA','#14532d','#ffffff',13,-158,topY+3.4,-119,0);
+    cyl(0.09,0.09,3,0x6b7280,-163,topY+1.4,-119);
+    cyl(0.09,0.09,3,0x6b7280,-153,topY+1.4,-119);
+  })();
+  sign('LADEIRA DO MORRO · MIRANTE','#f59e0b','#111827',9,-146,2.8,-74,Math.PI);
+  cyl(0.08,0.08,2.6,0x6b7280,-150,1.3,-74.2);cyl(0.08,0.08,2.6,0x6b7280,-142,1.3,-74.2);
   var houseCols=[0xe8dcc8,0xd9a066,0xc96f4a,0xa8c3a0,0x9db8d2,0xe5c07b,0xd48ca6];
   for(var lvl=0;lvl<4;lvl++){
-    [-168,-132].forEach(function(hx,side){
+    [-182,-134].forEach(function(hx,side){
       for(var hi2=0;hi2<2;hi2++){
-        var hz=-78-lvl*10-hi2*5,hy=groundHeightAt(-150,hz)+ (lvl*0.4);
+        var hz=-86-lvl*9-hi2*5,hy=groundHeightAt(hx,hz);
         var hh=4.5+((lvl+hi2)%3);
         var house=box(11,hh,8,houseCols[(lvl*2+hi2+side)%houseCols.length],
           hx,hy+hh/2-1.2,hz);
@@ -2121,9 +2157,9 @@ HIDES.forEach(function(h){
     });
   }
   for(var gp=0;gp<9;gp++){
-    var gz=-70-gp*4.4,gy=groundHeightAt(-150,gz);
-    cyl(0.06,0.06,1.1,0xd8dcd6,-158.2,gy+0.55,gz);
-    cyl(0.06,0.06,1.1,0xd8dcd6,-141.8,gy+0.55,gz);
+    var gz=-82-gp*3.6;
+    cyl(0.06,0.06,1.1,0xd8dcd6,-160.5,groundHeightAt(-160.5,gz)+0.55,gz);
+    cyl(0.06,0.06,1.1,0xd8dcd6,-149.5,groundHeightAt(-149.5,gz)+0.55,gz);
   }
   /* --- rodovia do litoral (vertical, leste) + orla --- */
   road(192,0,17,256);dashes(192,-124,192,124);
@@ -2175,7 +2211,7 @@ HIDES.forEach(function(h){
   }
   var hideInd={x:158,z:100,name:'ferro-velho'};
   HIDES.push(hideInd);
-  var ringInd=new THREE.Mesh(new THREE.RingGeometry(4.6,5.4,36),
+  var ringInd=new THREE.Mesh(new THREE.RingGeometry(2.6,3.1,36),
     new THREE.MeshBasicMaterial({color:0xb9f26d,transparent:true,opacity:0.5,side:THREE.DoubleSide}));
   ringInd.rotation.x=-Math.PI/2;ringInd.position.set(hideInd.x,0.07,hideInd.z);
   scene.add(ringInd);hideInd.ring=ringInd;
@@ -2464,53 +2500,53 @@ function buildMoto(scale,paint,style,model,factory){
   }
   /* piloto: partes guardadas pra pose sentado / em pé / andando */
   var rider=new THREE.Group();body.add(rider);root.userData.rider=rider;
-  var jacket=pbrMat({color:0x2456c9,roughness:1,metalness:0,clearcoat:0.25,clearcoatRoughness:0.5},
+  var jacket=pbrMat({color:0x17181c,roughness:1,metalness:0,clearcoat:0.25,clearcoatRoughness:0.5},
     cloneTex(plasticMaps.normal,2,2),cloneTex(plasticMaps.rough,2,2),0.6,0.5);
   physicalMats.push(jacket);
-  var pants=mat(0x2b3440,0.9);
+  var pants=mat(0x141519,0.92);
   /* corpo vestido com proporções próprias: peito, cintura, quadril e pescoço.
      Feminino e masculino mudam a silhueta em applyCharacterShape. */
   var torso=new THREE.Group();torso.position.set(0,1.38,-0.2);torso.rotation.x=0.34;rider.add(torso);
-  var torsoMesh=capsule(0.2,0.32,jacket,0,0,0,torso);
-  var chest=ell(0.23,0.17,0.16,jacket,0,0.15,0.02,torso);
-  var waist=ell(0.17,0.17,0.14,jacket,0,-0.25,0,torso);
-  var zipper=rbox(0.035,0.52,0.02,0.008,mat(0xf3f4f6,0.6),0,0.02,0.175,torso);
-  var collar=cyl(0.11,0.13,0.12,jacket,0,0.34,0.01,torso,14);
-  var hips=ell(0.2,0.16,0.19,pants,0,1.08,-0.34,rider);root.userData.hips=hips;
-  var belt=rbox(0.34,0.07,0.3,0.03,mat(0x1c2025,0.8),0,1.16,-0.33,rider);
-  var neck=cyl(0.065,0.075,0.18,mat(0x9a6a48,0.65),0,1.62,-0.04,rider,12);
+  var torsoMesh=capsule(0.145,0.34,jacket,0,0,0,torso);
+  var chest=ell(0.165,0.16,0.115,jacket,0,0.15,0.02,torso);
+  var waist=ell(0.13,0.16,0.105,jacket,0,-0.25,0,torso);
+  var zipper=rbox(0.03,0.52,0.02,0.008,mat(0xf3f4f6,0.6),0,0.02,0.125,torso);
+  var collar=cyl(0.085,0.1,0.12,jacket,0,0.34,0.01,torso,14);
+  var hips=ell(0.15,0.145,0.14,pants,0,1.08,-0.34,rider);root.userData.hips=hips;
+  var belt=rbox(0.26,0.06,0.23,0.03,mat(0x1c2025,0.8),0,1.16,-0.33,rider);
+  var neck=cyl(0.048,0.056,0.18,mat(0x9a6a48,0.65),0,1.58,-0.04,rider,12);
   var helmetMat=pbrMat({color:0xffd23f,roughness:1,metalness:0.1,clearcoat:1,clearcoatRoughness:0.1},
     cloneTex(paintMaps.normal,2,2),cloneTex(paintMaps.rough,2,2),0.25,1.1);
   physicalMats.push(helmetMat);
   var headGroup=new THREE.Group();rider.add(headGroup);
   var helmetGroup=new THREE.Group();headGroup.add(helmetGroup);
-  var helmet=ell(0.215,0.23,0.24,helmetMat,0,1.86,-0.02,helmetGroup);
-  var visor=ell(0.185,0.1,0.12,MAT.glass,0,1.88,0.1,helmetGroup);
-  var chin=rbox(0.26,0.14,0.18,0.05,helmetMat,0,1.72,0.08,helmetGroup);
-  var helmetStripe=rbox(0.07,0.05,0.42,0.02,mat(0x2456c9,0.4),0,2.08,-0.02,helmetGroup);
+  var helmet=ell(0.165,0.18,0.19,helmetMat,0,1.8,-0.02,helmetGroup);
+  var visor=ell(0.14,0.085,0.1,MAT.glass,0,1.82,0.08,helmetGroup);
+  var chin=rbox(0.2,0.12,0.15,0.05,helmetMat,0,1.67,0.06,helmetGroup);
+  var helmetStripe=rbox(0.06,0.04,0.34,0.02,mat(0x2456c9,0.4),0,1.97,-0.02,helmetGroup);
   /* balaclava: tecido cobrindo tudo, abertura dos olhos com pele e olhar */
   var balaclavaGroup=new THREE.Group();balaclavaGroup.visible=false;headGroup.add(balaclavaGroup);
   var fabric=pbrMat({color:0x1d2126,roughness:1,metalness:0},
     cloneTex(plasticMaps.normal,3,3),cloneTex(plasticMaps.rough,3,3),0.9,0.3);
-  ell(0.205,0.228,0.232,fabric,0,1.86,-0.02,balaclavaGroup);
-  var skirt=cyl(0.155,0.21,0.3,fabric,0,1.6,-0.03,balaclavaGroup,14);
+  ell(0.155,0.175,0.18,fabric,0,1.8,-0.02,balaclavaGroup);
+  var skirt=cyl(0.12,0.16,0.3,fabric,0,1.56,-0.03,balaclavaGroup,14);
   var skinMat=mat(0x9a6a48,0.65);
-  ell(0.155,0.072,0.1,skinMat,0,1.905,0.115,balaclavaGroup); /* abertura dos olhos */
+  ell(0.12,0.06,0.08,skinMat,0,1.845,0.09,balaclavaGroup); /* abertura dos olhos */
   [-1,1].forEach(function(sd){
-    ell(0.028,0.032,0.03,mat(0x14100c,0.35),sd*0.066,1.91,0.2,balaclavaGroup);
-    var brow=rbox(0.09,0.022,0.03,0.01,mat(0x201812,0.8),sd*0.066,1.955,0.19,balaclavaGroup);
+    ell(0.024,0.028,0.026,mat(0x14100c,0.35),sd*0.052,1.85,0.16,balaclavaGroup);
+    var brow=rbox(0.07,0.02,0.026,0.01,mat(0x201812,0.8),sd*0.052,1.89,0.155,balaclavaGroup);
   });
-  ell(0.05,0.09,0.07,fabric,0,1.78,0.17,balaclavaGroup); /* nariz sob o tecido */
+  ell(0.04,0.075,0.06,fabric,0,1.73,0.14,balaclavaGroup); /* nariz sob o tecido */
   /* sem nada: cabeça, orelhas e rosto (cabelo é grupo separado) */
   var bareGroup=new THREE.Group();bareGroup.visible=false;headGroup.add(bareGroup);
-  var headMesh=ell(0.19,0.215,0.21,skinMat,0,1.85,-0.01,bareGroup);
+  var headMesh=ell(0.145,0.17,0.16,skinMat,0,1.79,-0.01,bareGroup);
   [-1,1].forEach(function(sd){
-    ell(0.045,0.07,0.06,skinMat,sd*0.19,1.84,-0.01,bareGroup);
-    ell(0.03,0.034,0.03,mat(0x14100c,0.35),sd*0.068,1.89,0.185,bareGroup);
-    var brow2=rbox(0.09,0.024,0.03,0.01,mat(0x201812,0.8),sd*0.068,1.94,0.18,bareGroup);
+    ell(0.035,0.055,0.045,skinMat,sd*0.145,1.78,-0.01,bareGroup);
+    ell(0.025,0.03,0.026,mat(0x14100c,0.35),sd*0.054,1.83,0.145,bareGroup);
+    var brow2=rbox(0.07,0.02,0.026,0.01,mat(0x201812,0.8),sd*0.054,1.875,0.14,bareGroup);
   });
-  ell(0.04,0.06,0.055,skinMat,0,1.8,0.19,bareGroup);
-  var mouth=rbox(0.09,0.022,0.02,0.01,mat(0x7a4a3a,0.7),0,1.72,0.185,bareGroup);
+  ell(0.032,0.05,0.045,skinMat,0,1.75,0.15,bareGroup);
+  var mouth=rbox(0.07,0.02,0.02,0.01,mat(0x7a4a3a,0.7),0,1.67,0.145,bareGroup);
   root.userData.headgear={capacete:helmetGroup,balaclava:balaclavaGroup,sem:bareGroup};
   /* cabelos: cada estilo é um grupo visível no modelo */
   var hairMat=mat(0x241a12,0.88);
@@ -2521,44 +2557,44 @@ function buildMoto(scale,paint,style,model,factory){
   }
   (function(){
     var g=hairGroup('curto');
-    ell(0.202,0.19,0.222,hairMat,0,1.96,-0.055,g);
-    ell(0.19,0.09,0.1,hairMat,0,1.99,0.1,g);
+    ell(0.155,0.15,0.175,hairMat,0,1.89,-0.045,g);
+    ell(0.145,0.07,0.08,hairMat,0,1.92,0.08,g);
   })();
   (function(){
     var g=hairGroup('raspado');
-    ell(0.196,0.2,0.216,mat(0x1a140f,0.95),0,1.9,-0.03,g);
+    ell(0.15,0.16,0.17,mat(0x1a140f,0.95),0,1.83,-0.025,g);
   })();
   (function(){
     var g=hairGroup('moicano');
-    ell(0.2,0.17,0.22,hairMat,0,1.94,-0.05,g);
-    var ridge=ell(0.055,0.17,0.3,mat(0x8a2be2,0.8),0,2.12,-0.02,g);
+    ell(0.152,0.14,0.175,hairMat,0,1.87,-0.04,g);
+    var ridge=ell(0.045,0.15,0.26,mat(0x8a2be2,0.8),0,2.02,-0.02,g);
     ridge.rotation.x=-0.12;
   })();
   (function(){
     var g=hairGroup('cacheado');
-    var curls=[[0,2.04,0],[0.13,1.98,0.05],[-0.13,1.98,0.05],[0.1,2.02,-0.12],
-      [-0.1,2.02,-0.12],[0,1.98,0.14],[0.16,1.9,-0.04],[-0.16,1.9,-0.04],[0,2.08,-0.06]];
-    curls.forEach(function(c){ell(0.095,0.09,0.095,hairMat,c[0],c[1],c[2],g);});
+    var curls=[[0,1.96,0],[0.1,1.91,0.04],[-0.1,1.91,0.04],[0.08,1.94,-0.1],
+      [-0.08,1.94,-0.1],[0,1.9,0.11],[0.125,1.84,-0.03],[-0.125,1.84,-0.03],[0,2.0,-0.05]];
+    curls.forEach(function(c){ell(0.075,0.07,0.075,hairMat,c[0],c[1],c[2],g);});
   })();
   (function(){
     var g=hairGroup('longo');
-    ell(0.205,0.2,0.225,hairMat,0,1.95,-0.05,g);
-    var back=ell(0.19,0.42,0.09,hairMat,0,1.55,-0.2,g);back.userData.hairBack=true;
+    ell(0.158,0.16,0.18,hairMat,0,1.88,-0.04,g);
+    var back=ell(0.15,0.4,0.07,hairMat,0,1.5,-0.16,g);back.userData.hairBack=true;
     [-1,1].forEach(function(sd){
-      var strand=ell(0.06,0.3,0.07,hairMat,sd*0.19,1.62,-0.06,g);
+      var strand=ell(0.045,0.28,0.055,hairMat,sd*0.15,1.57,-0.05,g);
       strand.userData.hairBack=true;
     });
   })();
   (function(){
     var g=hairGroup('coque');
-    ell(0.2,0.19,0.22,hairMat,0,1.96,-0.05,g);
-    var bun=ell(0.11,0.11,0.11,hairMat,0,2.1,-0.16,g);bun.userData.hairBack=true;
+    ell(0.152,0.15,0.175,hairMat,0,1.89,-0.04,g);
+    var bun=ell(0.085,0.085,0.085,hairMat,0,2.0,-0.13,g);bun.userData.hairBack=true;
   })();
   (function(){
     var g=hairGroup('trancas');
-    ell(0.2,0.19,0.22,hairMat,0,1.96,-0.05,g);
+    ell(0.152,0.15,0.175,hairMat,0,1.89,-0.04,g);
     for(var ti=0;ti<5;ti++){
-      var braid=capsule(0.035,0.34,hairMat,-0.14+ti*0.07,1.62,-0.21,g);
+      var braid=capsule(0.028,0.34,hairMat,-0.11+ti*0.055,1.56,-0.17,g);
       braid.rotation.x=0.12;braid.userData.hairBack=true;
     }
   })();
@@ -2566,19 +2602,61 @@ function buildMoto(scale,paint,style,model,factory){
   root.userData.headMesh=headMesh;
   var riderParts={torso:torso,torsoMesh:torsoMesh,chest:chest,waist:waist,hips:hips,belt:belt,neck:neck,headGroup:headGroup,arms:[],legs:[]};
   [-1,1].forEach(function(s){
-    var shoulder=ell(0.105,0.1,0.105,jacket,s*0.3,1.5,-0.08,rider);
-    var upper=capsule(0.08,0.26,jacket,s*0.3,1.44,0.0,rider);upper.rotation.x=0.75;upper.rotation.z=s*0.3;
-    var fore=capsule(0.065,0.24,mat(0x9a6a48,0.65),s*0.36,1.28,0.32,rider);fore.rotation.x=1.25;
-    var glove=ell(0.07,0.06,0.09,MAT.leather,s*0.38,1.24,0.52,rider);
-    var thigh=capsule(0.105,0.3,pants,s*0.23,0.98,-0.14,rider);thigh.rotation.x=1.15;thigh.rotation.z=s*0.12;
-    var shin=capsule(0.075,0.3,mat(0x9a6a48,0.65),s*0.26,0.66,-0.02,rider);shin.rotation.x=0.25;
-    var sock=cyl(0.07,0.075,0.12,mat(0xf3f4f6,0.85),s*0.27,0.52,0.03,rider,10);
-    var boot=rbox(0.13,0.1,0.31,0.045,mat(0xf3f4f6,0.65),s*0.27,0.45,0.09,rider);
-    var sole=rbox(0.14,0.035,0.32,0.015,mat(0xc23b2e,0.7),s*0.27,0.4,0.09,rider);
+    var shoulder=ell(0.075,0.075,0.08,jacket,s*0.2,1.5,-0.08,rider);
+    var upper=capsule(0.055,0.26,jacket,s*0.21,1.44,0.0,rider);upper.rotation.x=0.75;upper.rotation.z=s*0.3;
+    var fore=capsule(0.045,0.24,skinMat,s*0.3,1.28,0.32,rider);fore.rotation.x=1.25;
+    var glove=ell(0.055,0.05,0.075,MAT.leather,s*0.34,1.24,0.52,rider);
+    var thigh=capsule(0.075,0.3,pants,s*0.17,0.98,-0.14,rider);thigh.rotation.x=1.15;thigh.rotation.z=s*0.12;
+    var shin=capsule(0.055,0.3,skinMat,s*0.2,0.66,-0.02,rider);shin.rotation.x=0.25;
+    var sock=cyl(0.052,0.056,0.12,skinMat,s*0.21,0.52,0.03,rider,10); /* tornozelo de pele */
+    var boot=rbox(0.105,0.045,0.28,0.02,mat(0x1c1c20,0.8),s*0.21,0.45,0.09,rider); /* chinelo */
+    var sole=rbox(0.11,0.028,0.29,0.015,mat(0x2c2c30,0.85),s*0.21,0.4,0.09,rider);
     riderParts.arms.push({side:s,shoulder:shoulder,upper:upper,fore:fore,glove:glove});
     riderParts.legs.push({side:s,thigh:thigh,shin:shin,sock:sock,boot:boot,sole:sole});
   });
   root.userData.riderParts=riderParts;
+  /* --- skins iniciais originais do Quebrada Livre ---
+     masculino: cabelo platinado, óculos azuis, tatuagens genéricas,
+     corrente dourada, short preto e chinelo.
+     feminino: cabelo preto longo, boné pra trás, óculos, tatuagem no
+     braço, top preto sem logo, calça preta e chinelo. */
+  var tattooTex=(function(){
+    var c=document.createElement('canvas');c.width=c.height=128;
+    var g=c.getContext('2d');g.fillStyle='#9a6a48';g.fillRect(0,0,128,128);
+    g.strokeStyle='rgba(28,20,16,.85)';g.lineWidth=3;g.lineCap='round';
+    var sd=4242;function rr(){sd=(sd*1103515245+12345)%2147483648;return sd/2147483648;}
+    for(var i=0;i<26;i++){
+      g.beginPath();var x=rr()*128,y=rr()*128;g.moveTo(x,y);
+      g.bezierCurveTo(x+rr()*36-18,y+rr()*30-15,x+rr()*44-22,y+rr()*40-20,x+rr()*52-26,y+rr()*52-26);
+      g.stroke();
+    }
+    for(var j=0;j<9;j++){g.beginPath();g.arc(rr()*128,rr()*128,5+rr()*11,0,7);g.stroke();}
+    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
+    return t;
+  })();
+  var tattooMat=new THREE.MeshStandardMaterial({map:tattooTex,roughness:0.72});
+  var goldMat=mat(0xd9a821,0.32,0.85);
+  var chain=new THREE.Group();torso.add(chain);
+  [0.16,0.2].forEach(function(cr,ci){
+    var link=new THREE.Mesh(new THREE.TorusGeometry(cr,0.028-ci*0.006,8,28),goldMat);
+    link.position.set(0,0.3-ci*0.07,0.1);link.rotation.x=0.5;link.castShadow=true;chain.add(link);
+  });
+  var pendant=rbox(0.11,0.13,0.035,0.02,goldMat,0,0.02,0.2,chain);
+  var glasses=new THREE.Group();headGroup.add(glasses);
+  var lensMat=new THREE.MeshStandardMaterial({color:0x155eef,roughness:0.15,metalness:0.35,
+    emissive:0x0a2a66,emissiveIntensity:0.5});
+  [-1,1].forEach(function(sd){
+    var lens=rbox(0.105,0.07,0.025,0.02,lensMat,sd*0.062,1.84,0.155,glasses);
+    var armG=box(0.02,0.02,0.16,MAT.plastic,sd*0.13,1.86,0.07,glasses);
+  });
+  box(0.035,0.018,0.02,MAT.plastic,0,1.855,0.155,glasses);
+  var capGroup=new THREE.Group();headGroup.add(capGroup); /* boné virado pra trás */
+  var capTop=ell(0.16,0.11,0.17,mat(0x17181c,0.85),0,1.93,-0.02,capGroup);
+  var capBrim=rbox(0.2,0.025,0.17,0.01,mat(0x17181c,0.85),0,1.9,-0.24,capGroup);
+  capBrim.rotation.x=0.18;
+  root.userData.skin={jacket:jacket,pants:pants,skin:skinMat,hair:hairMat,
+    tattoo:tattooMat,chain:chain,glasses:glasses,cap:capGroup,lens:lensMat};
   /* opcionais da oficina */
   var bau=rbox(0.6,0.52,0.6,0.09,MAT.plastic,0,1.34,-0.98,body);bau.visible=false;root.userData.bau=bau;
   var bauLid=rbox(0.62,0.1,0.62,0.045,MAT.plasticMatte,0,1.62,-0.98,body);bauLid.visible=false;
@@ -2606,25 +2684,25 @@ function poseRiderSeated(root){
   p.headGroup.rotation.set(sport?-0.18:0,0,0);
   var fem=S.character&&S.character.gender==='feminino';
   p.arms.forEach(function(a){
-    if(a.shoulder)a.shoulder.position.set(a.side*(fem?0.26:0.32),sport?1.42:1.52,sport?-0.12:-0.08);
-    a.upper.position.set(a.side*(fem?0.27:0.31),sport?1.34:1.44,sport?0.08:0);
+    if(a.shoulder)a.shoulder.position.set(a.side*(fem?0.18:0.21),sport?1.42:1.52,sport?-0.12:-0.08);
+    a.upper.position.set(a.side*(fem?0.19:0.22),sport?1.34:1.44,sport?0.08:0);
     a.upper.rotation.set(sport?0.95:0.75,0,a.side*0.3);
     a.fore.position.set(a.side*(M.barW/2-0.02),M.barY+0.05,0.36);
     a.fore.rotation.set(1.25,0,0);
     a.glove.position.set(a.side*(M.barW/2+0.03),M.barY,0.53);
   });
   p.legs.forEach(function(l){
-    l.thigh.position.set(l.side*(fem?0.24:0.22),0.98,-0.14);
+    l.thigh.position.set(l.side*(fem?0.18:0.16),0.98,-0.14);
     l.thigh.rotation.set(1.15,0,l.side*0.12);
-    l.shin.position.set(l.side*0.26,0.66,-0.02);
+    l.shin.position.set(l.side*0.2,0.66,-0.02);
     l.shin.rotation.set(0.25,0,0);
-    if(l.sock){l.sock.position.set(l.side*0.27,0.52,0.03);l.sock.rotation.set(0.15,0,0);}
-    l.boot.position.set(l.side*0.27,0.45,0.09);
+    if(l.sock){l.sock.position.set(l.side*0.21,0.52,0.03);l.sock.rotation.set(0.15,0,0);}
+    l.boot.position.set(l.side*0.21,0.45,0.09);
     l.boot.rotation.set(0,0,0);
-    if(l.sole){l.sole.position.set(l.side*0.27,0.4,0.09);l.sole.rotation.set(0,0,0);}
+    if(l.sole){l.sole.position.set(l.side*0.21,0.4,0.09);l.sole.rotation.set(0,0,0);}
   });
   if(p.belt)p.belt.position.set(0,1.16,-0.33);
-  if(p.neck)p.neck.position.set(0,sport?1.56:1.62,sport?0.0:-0.04);
+  if(p.neck)p.neck.position.set(0,sport?1.52:1.58,sport?0.0:-0.04);
   applyCharacterShape(root);
 }
 function poseRiderStanding(root,phase,moving){
@@ -2640,49 +2718,77 @@ function poseRiderStanding(root,phase,moving){
   var fem=S.character&&S.character.gender==='feminino';
   p.arms.forEach(function(a){
     var sw=a.side<0?swing2:swing;
-    if(a.shoulder)a.shoulder.position.set(a.side*(fem?0.25:0.31),1.44,sw*0.05);
-    a.upper.position.set(a.side*(fem?0.26:0.3),1.2,sw*0.09);
+    if(a.shoulder)a.shoulder.position.set(a.side*(fem?0.18:0.21),1.44,sw*0.05);
+    a.upper.position.set(a.side*(fem?0.19:0.22),1.2,sw*0.09);
     a.upper.rotation.set(sw*0.65,0,a.side*0.14);
-    a.fore.position.set(a.side*(fem?0.29:0.33),0.92,sw*0.16+0.03);
+    a.fore.position.set(a.side*(fem?0.21:0.24),0.92,sw*0.16+0.03);
     a.fore.rotation.set(sw*0.5-0.28,0,0);
-    a.glove.position.set(a.side*(fem?0.3:0.34),0.7,sw*0.2+0.05);
+    a.glove.position.set(a.side*(fem?0.22:0.25),0.7,sw*0.2+0.05);
   });
   p.legs.forEach(function(l){
     var sw=l.side<0?swing:swing2;
     var lift=moving?Math.max(0,Math.cos(phase+(l.side<0?0:Math.PI)))*0.09:0;
-    l.thigh.position.set(l.side*(fem?0.15:0.13),0.72,sw*0.17);
+    l.thigh.position.set(l.side*(fem?0.12:0.11),0.72,sw*0.17);
     l.thigh.rotation.set(sw*0.75,0,l.side*0.04);
-    l.shin.position.set(l.side*(fem?0.15:0.13),0.37+lift*0.5,sw*0.24-lift*0.4);
+    l.shin.position.set(l.side*(fem?0.12:0.11),0.37+lift*0.5,sw*0.24-lift*0.4);
     l.shin.rotation.set(-Math.max(0,sw)*0.55+lift*2.2,0,0);
-    if(l.sock){l.sock.position.set(l.side*(fem?0.15:0.13),0.16+lift,sw*0.28+0.01);l.sock.rotation.set(moving?-sw*0.2:0,0,0);}
-    l.boot.position.set(l.side*(fem?0.15:0.13),0.07+lift,sw*0.3+0.05);
+    if(l.sock){l.sock.position.set(l.side*(fem?0.12:0.11),0.16+lift,sw*0.28+0.01);l.sock.rotation.set(moving?-sw*0.2:0,0,0);}
+    l.boot.position.set(l.side*(fem?0.12:0.11),0.07+lift,sw*0.3+0.05);
     l.boot.rotation.set(moving?-sw*0.25:0,0,0);
-    if(l.sole){l.sole.position.set(l.side*(fem?0.15:0.13),0.025+lift,sw*0.3+0.05);l.sole.rotation.set(moving?-sw*0.25:0,0,0);}
+    if(l.sole){l.sole.position.set(l.side*(fem?0.12:0.11),0.025+lift,sw*0.3+0.05);l.sole.rotation.set(moving?-sw*0.25:0,0,0);}
   });
   if(p.belt)p.belt.position.set(0,1.04,0);
-  if(p.neck)p.neck.position.set(0,1.58,0);
+  if(p.neck)p.neck.position.set(0,1.54,0);
   applyCharacterShape(root);
+}
+function applySkin(root){
+  if(!root||!root.userData.skin)return;
+  if(typeof playerVehicle!=='undefined'&&playerVehicle&&root!==playerVehicle)return; /* policial não usa a skin do jogador */
+  var sk=root.userData.skin,p=root.userData.riderParts;
+  var fem=S.character&&S.character.gender==='feminino';
+  var bare=S.headgear==='sem';
+  /* torso: ele pele tatuada + corrente; ela top/camiseta preta sem logo */
+  sk.jacket.color.setHex(fem?0x17181c:0x9a6a48);
+  sk.jacket.map=fem?null:sk.tattoo.map;sk.jacket.needsUpdate=true;
+  sk.pants.color.setHex(0x141519); /* short preto dele, calça preta dela */
+  sk.hair.color.setHex(fem?0x14100e:(S.character.hair==='moicano'?0x8a2be2:0xe9e9ee));
+  sk.chain.visible=!fem;
+  sk.glasses.visible=bare;
+  sk.lens.color.setHex(fem?0x14181c:0x155eef);
+  sk.cap.visible=fem&&bare;
+  p.arms.forEach(function(a,i){
+    /* braços tatuados: os dois dele, um dela; manga curta preta no ombro */
+    a.upper.material=(!fem||i===0)?sk.tattoo:sk.skin;
+    a.fore.material=(!fem||i===0)?sk.tattoo:sk.skin;
+    if(a.shoulder)a.shoulder.material=fem?sk.jacket:sk.tattoo;
+  });
+  p.legs.forEach(function(l){
+    l.thigh.material=sk.pants;              /* short / calça preta */
+    l.shin.material=fem?sk.pants:sk.tattoo; /* calça dela, perna tatuada dele */
+    if(l.sock)l.sock.material=fem?sk.pants:sk.skin;
+  });
 }
 function applyCharacterShape(root){
   if(!root||!root.userData.riderParts)return;
+  applySkin(root);
   var p=root.userData.riderParts;
   var fem=S.character&&S.character.gender==='feminino';
   /* silhuetas vestidas bem diferentes: ela cintura marcada e quadril,
      ele ombros/peito largos e braços/pernas mais grossos */
-  if(p.torsoMesh)p.torsoMesh.scale.set(fem?0.9:1.12,1,fem?0.72:0.84);
-  if(p.chest)p.chest.scale.set(fem?0.95:1.22,fem?0.98:1.05,fem?0.98:1.02);
-  if(p.waist)p.waist.scale.set(fem?0.76:1.04,1,fem?0.8:0.96);
-  p.hips.scale.set(fem?1.2:0.94,1,fem?1.06:0.94);
+  if(p.torsoMesh)p.torsoMesh.scale.set(fem?0.88:1.05,1,fem?0.78:0.88);
+  if(p.chest)p.chest.scale.set(fem?0.92:1.12,fem?0.98:1.04,fem?0.95:1);
+  if(p.waist)p.waist.scale.set(fem?0.78:1,1,fem?0.82:0.95);
+  p.hips.scale.set(fem?1.14:0.92,1,fem?1.02:0.92);
   if(p.belt)p.belt.scale.set(fem?1.08:0.96,1,1);
   if(p.neck)p.neck.scale.set(fem?0.82:1.08,1,fem?0.82:1.08);
   p.arms.forEach(function(a){
-    var thick=fem?0.86:1.14;
+    var thick=fem?0.88:1.1;
     a.upper.scale.set(thick,1,thick);
     a.fore.scale.set(fem?0.88:1.1,1,fem?0.88:1.1);
-    if(a.shoulder)a.shoulder.scale.set(fem?0.88:1.18,fem?0.92:1.08,fem?0.9:1.1);
+    if(a.shoulder)a.shoulder.scale.set(fem?0.9:1.12,fem?0.94:1.05,fem?0.92:1.05);
   });
   p.legs.forEach(function(l){
-    var thick=fem?0.92:1.12;
+    var thick=fem?0.94:1.08;
     l.thigh.scale.set(thick,1,thick);
     l.shin.scale.set(fem?0.9:1.1,1,fem?0.9:1.1);
   });
@@ -2942,6 +3048,8 @@ function applyCharacter(){
   applyHeadgear();
 }
 function setCharacter(gender,hair){
+  if(gender&&gender!==S.character.gender&&!hair)
+    S.character.hair=gender==='feminino'?'longo':'curto';
   if(gender)S.character.gender=gender;
   if(hair&&HAIR_STYLES[hair])S.character.hair=hair;
   if(playerVehicle){
@@ -3050,10 +3158,10 @@ for(var pi=0;pi<14;pi++){
   var pantsC=pick([0x2b3440,0x3f4a5a,0x6b5a44,0x22262b,0x7a8a9a]);
   var skinC=pick([0x9a6a48,0x6e4525,0xc98e64,0x8a5a3a]);
   var hairC=pick([0x201812,0x3a2a1c,0x111111,0x5a4632]);
-  var torso=capsule(0.2,0.34,mat(shirt,0.9),0,1.18,0,pg);torso.scale.set(1.05,1,0.72);
-  ell(0.19,0.15,0.15,mat(pantsC,0.92),0,0.9,0,pg);
-  var hd=ell(0.165,0.19,0.175,mat(skinC,0.65),0,1.66,0,pg);
-  ell(0.175,0.15,0.185,mat(hairC,0.9),0,1.76,-0.03,pg); /* cabelo */
+  var torso=capsule(0.15,0.36,mat(shirt,0.9),0,1.18,0,pg);torso.scale.set(1.02,1,0.74);
+  ell(0.145,0.14,0.13,mat(pantsC,0.92),0,0.9,0,pg);
+  var hd=ell(0.135,0.16,0.145,mat(skinC,0.65),0,1.64,0,pg);
+  ell(0.145,0.13,0.155,mat(hairC,0.9),0,1.73,-0.025,pg); /* cabelo */
   if(hash01(pi,7,81)<0.35){ /* boné */
     var capTop=ell(0.185,0.1,0.195,mat(pick([0x2456c9,0xc23b2e,0x111827]),0.8),0,1.8,0,pg);
     var brim=rbox(0.24,0.03,0.2,0.015,capTop.material,0,1.76,0.24,pg);
@@ -3065,10 +3173,10 @@ for(var pi=0;pi<14;pi++){
     else ell(r*0.95,r*1.05,r*0.95,mat(skinC,0.65),0,-len-r*0.9,0,pivot);
     return pivot;
   }
-  var a1=limb(-0.28,1.36,0.065,0.52,mat(shirt,0.9),false);
-  var a2=limb(0.28,1.36,0.065,0.52,mat(shirt,0.9),false);
-  var l1=limb(-0.12,0.88,0.085,0.68,mat(pantsC,0.92),true);
-  var l2=limb(0.12,0.88,0.085,0.68,mat(pantsC,0.92),true);
+  var a1=limb(-0.21,1.36,0.05,0.52,mat(shirt,0.9),false);
+  var a2=limb(0.21,1.36,0.05,0.52,mat(shirt,0.9),false);
+  var l1=limb(-0.11,0.88,0.065,0.68,mat(pantsC,0.92),true);
+  var l2=limb(0.11,0.88,0.065,0.68,mat(pantsC,0.92),true);
   pg.scale.setScalar(0.94+hash01(pi,3,82)*0.13);
   contactShadow(1.15,1.15,pg,0,0,0.5);scene.add(pg);
   peds.push({g:pg,x:-160+rand()*320,z:(rand()<0.5?-13:13),dir:rand()<0.5?1:-1,
@@ -3102,6 +3210,16 @@ function spawnPoliceUnit(kind){
         m.material=mat(0x1c2733,0.85);
     });
     poseRiderSeated(g);
+    if(g.userData.skin){ /* uniforme escuro, sem corrente/óculos/boné */
+      var sk2=g.userData.skin;
+      sk2.chain.visible=false;sk2.glasses.visible=false;sk2.cap.visible=false;
+      sk2.jacket.color.setHex(0x1c2733);sk2.jacket.map=null;sk2.jacket.needsUpdate=true;
+      g.userData.riderParts.arms.forEach(function(a){
+        a.upper.material=sk2.jacket;a.fore.material=sk2.jacket;
+        if(a.shoulder)a.shoulder.material=sk2.jacket;
+      });
+      g.userData.riderParts.legs.forEach(function(l){l.shin.material=sk2.pants;});
+    }
   }
   if(kind==='moto'){
     sign('POLÍCIA','#1e3a5f','#ffffff',1.1,0,1.15,-1.02,Math.PI,g.userData.body);
@@ -3575,8 +3693,8 @@ function addMoney(n,label){
 function setObjective(title,text,target){
   $('objTitle').textContent=title;$('objText').textContent=text;
   S.objectiveTarget=target||null;
-  if(target){marker.position.set(target.x,0,target.z);marker.visible=true;}
-  else marker.visible=false;
+  /* sem círculo/marcador 3D gigante no mundo: o ponto aparece só no minimapa */
+  marker.visible=false;
 }
 var MISSIONS=[
   {title:'MISSÃO · PRIMEIRO ROLÊ',text:'Acelera até 45 km/h na avenida',check:function(){return Math.abs(S.speed)*3.6>=45;}},
@@ -3638,13 +3756,18 @@ function updateHUD(){
   $('gear').textContent=S.onFoot
     ?(S.onFoot.pushing?'EMPURRANDO A MOTO':('A PÉ · '+(Math.abs(S.speed)>4.2?'CORRENDO':(Math.abs(S.speed)>0.4?'ANDANDO':'PARADO'))))
     :(VEHICLES[S.vehicle].name.split('“')[0].trim().toUpperCase()+' · '+gear+(S.trailerOn?' · CARRETINHA':''));
+  /* estrelas só aparecem com a polícia atrás; sem fuga, somem da tela */
+  var chasing=S.wanted>0&&police.length>0;
+  $('stars').classList.toggle('hidden',!chasing);
+  $('wantedLabel').classList.toggle('hidden',!chasing);
   var stars=$('stars').children;
   for(var i=0;i<5;i++)stars[i].className=i<S.wanted?'on':'';
   $('wantedLabel').textContent=S.wanted===0?''
     :S.maxReinforce?'🚨 REFORÇO MÁXIMO · 10 viaturas · 5 ROCAM · 2 helicópteros'
     :S.wanted===5?'★ NÍVEL 5 · reforço máximo em '+Math.max(0,Math.ceil(60-(S.fiveStarTime||0)))+'s'
     :'★ NÍVEL '+S.wanted+' DE 5';
-  $('escapeWrap').style.opacity=S.wanted>0?1:0;
+  $('escapeWrap').style.display=chasing?'':'none';
+  $('escapeWrap').style.opacity=chasing?1:0;
   $('escapeBar').style.width=(clamp(S.escapeTimer/8,0,1)*100)+'%';
   var showBal=!S.onFoot&&Math.abs(S.pitch)>4&&VEHICLES[S.vehicle].type==='moto';
   $('balance').classList.toggle('show',showBal);
@@ -3652,7 +3775,7 @@ function updateHUD(){
   if(showBal)$('balNeedle').style.bottom=(clamp((S.pitch+35)/105,0,1)*96)+'%';
   if(S.objectiveTarget){
     var d=dist2(S.pos.x,S.pos.z,S.objectiveTarget.x,S.objectiveTarget.z);
-    var ang=Math.atan2(S.objectiveTarget.x-S.pos.x,S.objectiveTarget.z-S.pos.z)-S.heading;
+    var ang=S.heading-Math.atan2(S.objectiveTarget.x-S.pos.x,S.objectiveTarget.z-S.pos.z); /* direita da tela = seta pra direita */
     var arrows=['⬆','⬈','➡','⬊','⬇','⬋','⬅','⬉'];
     var idx=((Math.round(ang/(Math.PI/4))%8)+8)%8;
     $('objDist').textContent=arrows[idx]+' '+Math.round(d)+' m';
@@ -3670,7 +3793,7 @@ function drawMap(mm,W,H){var sx=W/440,sz=H/272;
   mm.fillStyle='#1d7fb8';mm.fillRect(X(215),0,W-X(215),H); // mar
   mm.fillStyle='#5d8a48';mm.fillRect(X(132),Z(-122),X(184)-X(132),Z(-78)-Z(-122)); // rural
   mm.fillStyle='#6e6257';mm.fillRect(X(132),Z(78),X(184)-X(132),Z(122)-Z(78)); // industrial
-  mm.fillStyle='#8a6a48';mm.fillRect(X(-174),Z(-128),X(-126)-X(-174),Z(-64)-Z(-128)); // morro
+  mm.fillStyle='#8a6a48';mm.beginPath();mm.ellipse(X(-158),Z(-112),(X(-120)-X(-196))/2,(Z(-81)-Z(-143))/2,0,0,7);mm.fill(); // morro escalável
   mm.strokeStyle='#4b5563';mm.lineCap='round';
   function line(x1,z1,x2,z2,w){mm.lineWidth=w;mm.beginPath();mm.moveTo(X(x1),Z(z1));mm.lineTo(X(x2),Z(z2));mm.stroke();}
   line(-182,0,182,0,11);
@@ -3678,7 +3801,7 @@ function drawMap(mm,W,H){var sx=W/440,sz=H/272;
   [-68,68].forEach(function(z){line(-170,z,-24,z,7);line(-6,z,180,z,9);});
   [36,86,136].forEach(function(x){line(x,-114,x,114,9);});
   line(192,-126,192,126,10); /* rodovia do litoral */
-  line(150,-66,-150,-112,7); /* ladeira do morro */
+  line(-155,-80,-155,-112,6); /* trilha/ladeira do morro até o mirante */
   mm.fillStyle='#b9f26d';mm.font='bold 13px Archivo,Arial';mm.textAlign='center';
   HIDES.forEach(function(h){mm.beginPath();mm.arc(X(h.x),Z(h.z),6,0,7);mm.strokeStyle='#b9f26d';mm.lineWidth=2;mm.stroke();});
   mm.fillStyle='#ffd23f';
@@ -3689,18 +3812,25 @@ function drawMap(mm,W,H){var sx=W/440,sz=H/272;
     mm.fillStyle='#111';mm.beginPath();mm.arc(X(S.objectiveTarget.x),Z(S.objectiveTarget.z),2.6,0,7);mm.fill();
   }
   police.forEach(function(p){mm.fillStyle=(Math.floor(S.time*2)%2)?'#ef4444':'#3b82f6';mm.beginPath();mm.arc(X(p.x),Z(p.z),5,0,7);mm.fill();});
-  if(S.onFoot){ /* onde a moto ficou caída */
-    mm.fillStyle='#ffd23f';mm.beginPath();
-    mm.arc(X(S.onFoot.bike.x),Z(S.onFoot.bike.z),5,0,7);mm.fill();
-    mm.fillStyle='#111';mm.font='bold 9px Archivo,Arial';mm.textAlign='center';
-    mm.fillText('M',X(S.onFoot.bike.x),Z(S.onFoot.bike.z)+3);
+  if(S.onFoot){ /* sua moto marcada no mapa: motinha preta/cinza */
+    var bx=X(S.onFoot.bike.x),bz=Z(S.onFoot.bike.z);
+    mm.save();mm.translate(bx,bz);
+    mm.fillStyle='rgba(255,255,255,.92)';mm.beginPath();mm.arc(0,0,10,0,7);mm.fill();
+    mm.strokeStyle='#22262b';mm.lineWidth=2.4;mm.lineCap='round';
+    mm.beginPath();mm.arc(-5,3,3.4,0,7);mm.stroke();
+    mm.beginPath();mm.arc(5.5,3,3.4,0,7);mm.stroke();
+    mm.beginPath();mm.moveTo(-5,3);mm.lineTo(-1,-3);mm.lineTo(3,-3);mm.lineTo(5.5,3);
+    mm.moveTo(-1,-3);mm.lineTo(1,3);mm.stroke();
+    mm.fillStyle='#22262b';mm.font='bold 8px Archivo,Arial';mm.textAlign='center';
+    mm.fillText('SUA MOTO',0,19);
+    mm.restore();
   }
   // player arrow
   mm.save();mm.translate(X(S.pos.x),Z(S.pos.z));mm.rotate(Math.atan2(Math.sin(S.heading),-Math.cos(S.heading))+Math.PI);
   mm.fillStyle='#fff';mm.beginPath();mm.moveTo(0,-9);mm.lineTo(6,7);mm.lineTo(0,3.5);mm.lineTo(-6,7);mm.closePath();mm.fill();mm.restore();
   mm.fillStyle='rgba(255,255,255,.75)';mm.font='bold 11px Archivo,Arial';mm.textAlign='left';
   mm.fillStyle='rgba(255,255,255,.85)';mm.font='bold 10px Archivo,Arial';
-  mm.fillText('MORRO',X(-150),Z(-116));mm.fillText('RURAL',X(158),Z(-100));
+  mm.fillText('MORRO · MIRANTE',X(-158),Z(-112));mm.fillText('RURAL',X(158),Z(-100));
   mm.fillText('INDUSTRIAL',X(158),Z(100));mm.fillText('RODOVIA',X(192),Z(52));
   mm.fillText('PRAIA',X(208),Z(-52));
   mm.fillStyle='rgba(255,255,255,.75)';mm.font='bold 11px Archivo,Arial';mm.textAlign='left';
@@ -4031,6 +4161,29 @@ function applyDamageVisual(){
       m.clearcoat=(m.userData.baseClearcoat||0.9)*(1-S.damage*0.65);
   });
 }
+function ensureRiderWrap(){
+  if(!crashRiderWrap){
+    crashRiderWrap=new THREE.Group();crashRiderWrap.rotation.order='YXZ';
+    scene.add(crashRiderWrap);
+  }
+  return crashRiderWrap;
+}
+function placeRiderOnFoot(x,z,heading){
+  /* o piloto SAI da moto e aparece em pé do lado dela (nada de invisível) */
+  var wrap=ensureRiderWrap();
+  var rider=playerVehicle&&playerVehicle.userData.rider;
+  if(rider&&rider.parent!==wrap){
+    if(!riderHome)riderHome={rider:rider,parent:rider.parent,
+      pos:rider.position.clone(),rot:rider.rotation.clone(),scale:rider.scale.clone()};
+    wrap.add(rider);
+  }
+  if(rider){
+    rider.position.set(0,-0.98,0);rider.rotation.set(0,0,0);
+    rider.scale.setScalar(1);rider.visible=true;
+  }
+  wrap.position.set(x,0.98+groundHeightAt(x,z),z);
+  wrap.rotation.set(0,heading,0);wrap.visible=true;
+}
 function detachRider(){
   if(!playerVehicle||!playerVehicle.userData.rider)return null;
   var rider=playerVehicle.userData.rider;
@@ -4243,7 +4396,7 @@ function slideBody(body,radius,dt,friction,restitution,dragK){
 }
 function syncCrashMeshes(dt){
   var c=S.crash;if(!c)return;
-  playerGroup.position.set(c.bike.x,0,c.bike.z);
+  playerGroup.position.set(c.bike.x,groundHeightAt(c.bike.x,c.bike.z),c.bike.z);
   playerGroup.rotation.y=c.bike.heading;
   pitchPivot.rotation.z=c.bike.roll;
   pitchPivot.rotation.x=-c.bike.pitch*Math.PI/180;
@@ -4270,22 +4423,11 @@ function enterOnFoot(c){
   S.pos.set(r.x,0,r.z);S.heading=r.yaw;S.speed=0;
   S.crashGrace=1.15;S.crashCooldown=0.6;
   /* moto caída no lugar, piloto em pé */
-  playerGroup.position.set(c.bike.x,0,c.bike.z);
+  playerGroup.position.set(c.bike.x,groundHeightAt(c.bike.x,c.bike.z),c.bike.z);
   playerGroup.rotation.y=c.bike.heading;
   pitchPivot.rotation.set(0,0,c.bike.roll);
   pitchPivot.position.y=0.34+Math.sin(Math.min(Math.abs(c.bike.roll),1.4))*0.1;
-  if(crashRiderWrap){
-    crashRiderWrap.position.set(r.x,0.98,r.z);
-    crashRiderWrap.rotation.set(0,r.yaw,0);
-    crashRiderWrap.visible=true;
-    var rider=playerVehicle&&playerVehicle.userData.rider;
-    if(rider){
-      rider.position.set(0,-0.98,0);
-      rider.rotation.set(0,0,0);
-      rider.scale.setScalar(1);
-      rider.visible=true;
-    }
-  }
+  placeRiderOnFoot(r.x,r.z,r.yaw);
   if(playerVehicle)poseRiderStanding(playerVehicle,0,false);
   applyCharacter();
   $('getUp').classList.add('hidden');
@@ -4325,16 +4467,10 @@ function dismountBike(){
   S.onFoot={x:rx2,z:rz2,heading:S.heading,speed:0,phase:0,pushing:true,bike:bike};
   S.speed=0;S.pitch=0;S.pitchVel=0;S.lean=0;S.fallen=0;
   S.pos.set(rx2,0,rz2);
-  playerGroup.position.set(bike.x,0,bike.z);
+  playerGroup.position.set(bike.x,groundHeightAt(bike.x,bike.z),bike.z);
   playerGroup.rotation.y=bike.heading;
   pitchPivot.rotation.set(0,0,0);pitchPivot.position.y=0.34;
-  if(crashRiderWrap){
-    crashRiderWrap.position.set(rx2,0.98,rz2);
-    crashRiderWrap.rotation.set(0,S.heading,0);
-    crashRiderWrap.visible=true;
-    var rider=playerVehicle&&playerVehicle.userData.rider;
-    if(rider){rider.position.set(0,-0.98,0);rider.rotation.set(0,0,0);rider.visible=true;}
-  }
+  placeRiderOnFoot(rx2,rz2,S.heading);
   if(playerVehicle)poseRiderStanding(playerVehicle,0,false);
   applyCharacter();clearAllInput();
   toast(S.wanted>0?'🚶 Desceu e tá empurrando — mas a polícia continua atrás! Solta a moto e corre se precisar.'
@@ -4380,12 +4516,17 @@ function updateOnFoot(dt){
     else if(input.brake)target=-1.15;
   }else if(input.gas)target=run?6.4:3.3;
   else if(input.brake)target=-1.9;
+  var slopeAhead=(groundHeightAt(f.x+Math.sin(f.heading)*2.5,f.z+Math.cos(f.heading)*2.5)
+    -groundHeightAt(f.x,f.z))/2.5;
+  if(target>0)target*=clamp(1-Math.max(0,slopeAhead)*0.85,0.42,1);
   var accel=target!==0?14:18;
   f.speed+=clamp(target-f.speed,-accel*dt,accel*dt);
   if(Math.abs(f.speed)<0.03&&target===0)f.speed=0;
   var turn=(f.pushing?1.85:2.7)*(Math.abs(f.speed)>4?0.72:1);
-  if(input.left)f.heading-=turn*dt;
-  if(input.right)f.heading+=turn*dt;
+  /* mesma convenção da moto: esquerda aumenta o heading, direita diminui
+     (frente = sin/cos do heading; na câmera atrás, direita da tela é -heading) */
+  if(input.left)f.heading+=turn*dt;
+  if(input.right)f.heading-=turn*dt;
   var vx=Math.sin(f.heading)*f.speed,vz=Math.cos(f.heading)*f.speed;
   f.x+=vx*dt;f.z+=vz*dt;
   var pos={x:f.x,z:f.z};
@@ -4407,7 +4548,7 @@ function updateOnFoot(dt){
     f.x+=bpos.x-bx;f.z+=bpos.z-bz;
     f.bike.x=f.x+prx*0.85;f.bike.z=f.z+prz*0.85;
     f.bike.heading=f.heading;f.bike.roll=0;
-    playerGroup.position.set(f.bike.x,0,f.bike.z);
+    playerGroup.position.set(f.bike.x,groundHeightAt(f.bike.x,f.bike.z),f.bike.z);
     playerGroup.rotation.y=f.heading;
     pitchPivot.rotation.set(0,0,0);pitchPivot.position.y=0.34;
     if(playerVehicle)playerVehicle.userData.wheels.forEach(function(w){w.rotation.x+=f.speed*dt/0.34;});
@@ -4426,9 +4567,9 @@ function updateOnFoot(dt){
       /* braço direito segurando o guidão enquanto empurra */
       var arm=playerVehicle.userData.riderParts.arms[1];
       if(arm){
-        arm.upper.position.set(0.3,1.24,0.1);arm.upper.rotation.set(0.85,0,-0.55);
-        arm.fore.position.set(0.44,1.1,0.32);arm.fore.rotation.set(1.15,0,-0.35);
-        arm.glove.position.set(0.5,1.04,0.52);
+        arm.upper.position.set(0.22,1.24,0.1);arm.upper.rotation.set(0.85,0,-0.55);
+        arm.fore.position.set(0.36,1.1,0.32);arm.fore.rotation.set(1.15,0,-0.35);
+        arm.glove.position.set(0.44,1.04,0.52);
       }
     }
   }
@@ -4600,7 +4741,7 @@ function updatePlayer(dt){
     if(Math.abs(S.speed)<0.4&&!input.gas&&!input.brake)speedFactor=0;
     var wheelieFactor=S.pitch>18?0.45:1;
     S.heading+=steer*v.steer*speedFactor*wheelieFactor*(S.trailerOn?0.85:1)*dt*Math.sign(S.speed||1);
-    S.lean=lerp(S.lean,steer*clamp(Math.abs(S.speed)/26,0,1)*0.5,dt*7);
+    S.lean=lerp(S.lean,-steer*clamp(Math.abs(S.speed)/26,0,1)*0.5,dt*7); /* tomba pro lado que vira */
     /* --- grau / stoppie balance --- */
     if(isMoto){
       var pitchAcc=0;
@@ -4906,8 +5047,8 @@ function updateCamera(dt){
   var dist=S.onFoot?(camMode===0?6.4:4.4):(camMode===0?8.2:(camMode===1?5.6:0.4));
   var baseH=S.onFoot?(camMode===0?3.1:2.3):(camMode===0?3.7:(camMode===1?2.6:1.75));
   if(S.mode==='playing'){
-    if(camKeys.left){camYawT-=dt*2.1;camLastDrag=S.time;}
-    if(camKeys.right){camYawT+=dt*2.1;camLastDrag=S.time;}
+    if(camKeys.left){camYawT+=dt*2.1;camLastDrag=S.time;}
+    if(camKeys.right){camYawT-=dt*2.1;camLastDrag=S.time;}
     // andando rápido e sem mexer, a câmera volta devagar pra trás da moto
     if(camDrag.id===null&&Math.abs(S.speed)>6&&S.time-camLastDrag>2.5){
       var nearest=Math.round(camYawT/(Math.PI*2))*Math.PI*2;
@@ -4921,12 +5062,12 @@ function updateCamera(dt){
   var ang=S.heading+camYaw;
   var back;
   if(camMode===2){
-    back=new THREE.Vector3(S.pos.x+Math.sin(S.heading)*0.15,1.78,S.pos.z+Math.cos(S.heading)*0.15);
+    back=new THREE.Vector3(S.pos.x+Math.sin(S.heading)*0.15,S.pos.y+1.78,S.pos.z+Math.cos(S.heading)*0.15);
   }else{
     var height=clamp(baseH+camH,1.3,13)+Math.max(0,S.pitch)*0.012;
     back=new THREE.Vector3(
       S.pos.x-Math.sin(ang)*dist,
-      height,
+      S.pos.y+height,
       S.pos.z-Math.cos(ang)*dist);
   }
   if(S.mode==='menu'){
@@ -4956,7 +5097,7 @@ function updateCamera(dt){
     var ahead=S.mode==='menu'?0:5;
     look=new THREE.Vector3(
       S.pos.x+dx/dl*ahead,
-      1.5+Math.max(0,S.pitch)*0.02,
+      S.pos.y+1.5+Math.max(0,S.pitch)*0.02,
       S.pos.z+dz/dl*ahead);
   }
   if(S.preview&&S.mode==='panel')
@@ -5927,8 +6068,12 @@ document.addEventListener('pointerdown',initAudio,{once:false});
 /* ---------- main loop ---------- */
 var last=performance.now(),acc=0;
 var slowTime=0,autoQualityDone=false;
+var lastMenuFrame=0;
 function frame(now){
   requestAnimationFrame(frame);
+  /* fora do jogo (menu/painéis) renderiza a ~20fps: celular e bateria agradecem */
+  if(S.mode!=='playing'&&now-lastMenuFrame<50)return;
+  lastMenuFrame=now;
   try{
     var rawDt=(now-last)/1000;var dt=Math.min(0.1,rawDt);last=now;
     if(S.mode==='paused'||S.mode==='caught'){renderFrame(0);return;}
